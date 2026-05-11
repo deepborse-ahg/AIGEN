@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { clearStoredAuth } from "../../../services/authService";
+import { motion } from "framer-motion";
 
 const navItems = [
   { to: "/admin/dashboard", label: "Dashboard" },
@@ -10,47 +11,65 @@ const navItems = [
 
 function Sidebar() {
   return (
-    <aside className="rounded-2xl border border-sky-200 bg-white/85 p-4 shadow-soft backdrop-blur">
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <motion.aside 
+      initial={{ x: -20, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="glass-panel p-4 sticky top-4 h-[calc(100vh-32px)] flex flex-col"
+    >
+      <div className="rounded-xl border border-white/[0.05] bg-surface/50 p-4 shadow-inner">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-600">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-premium border border-white/10 shadow-glow">
             <span className="font-display text-lg font-bold text-white">G</span>
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-slate-900">GEN-SERV</p>
-            <p className="text-xs text-slate-600">Admin Console</p>
+            <p className="font-display text-base font-bold text-white">GEN-SERV</p>
+            <p className="text-[10px] uppercase tracking-widest text-brand-cyan">Admin Console</p>
           </div>
         </div>
 
-        <nav className="mt-8 space-y-3">
+        <nav className="mt-8 space-y-2 flex-1">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `block rounded-2xl px-4 py-3 text-sm font-semibold transition duration-300 ${
+                `relative block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${
                   isActive
-                    ? "bg-gradient-to-r from-cyan-100 via-sky-100 to-blue-100 text-blue-700"
-                    : "bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-blue-700"
+                    ? "bg-brand-indigo/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] border border-brand-indigo/30"
+                    : "text-text-muted hover:bg-white/5 hover:text-white border border-transparent"
                 }`
               }
             >
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  <span className="relative z-10">{item.label}</span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="admin-sidebar-active"
+                      className="absolute inset-0 rounded-xl bg-brand-indigo/20 blur-sm"
+                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
-
-          <button
-            onClick={() => {
-              clearStoredAuth();
-              window.location.href = "/";
-            }}
-            className="block w-full rounded-2xl bg-rose-50 px-4 py-3 text-left text-sm font-semibold text-rose-600 transition duration-300 hover:bg-rose-100"
-          >
-            Log Out
-          </button>
         </nav>
       </div>
-    </aside>
+
+      <div className="mt-auto pt-4">
+        <button
+          onClick={() => {
+            clearStoredAuth();
+            window.location.href = "/";
+          }}
+          className="block w-full rounded-xl border border-status-error/20 bg-status-error/10 px-4 py-3 text-left text-sm font-semibold text-status-error transition-all duration-300 hover:bg-status-error/20 hover:shadow-[0_0_15px_rgba(239,68,68,0.2)]"
+        >
+          Log Out
+        </button>
+      </div>
+    </motion.aside>
   );
 }
 

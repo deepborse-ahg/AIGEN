@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 import ParticleField from "../components/home/ParticleField";
 import AppShell from "../components/layout/AppShell";
@@ -48,26 +49,26 @@ function TechnicianProfilePage() {
     <AppShell>
       <section className="relative isolate px-4 py-12 sm:px-6 lg:px-8">
         <ParticleField />
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl relative z-10">
           <div className="mb-6 flex justify-end">
             <Link
               to="/ai/results"
-              className="inline-flex rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:scale-[1.03] hover:bg-white/10"
+              className="glass-button px-5 py-3 text-sm font-semibold text-text-main"
             >
               Back to suggestions
             </Link>
           </div>
 
           {isLoading ? (
-            <div className="rounded-[32px] border border-white/10 bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-              <p className="text-sm uppercase tracking-[0.24em] text-brand-blue">Loading profile</p>
-              <p className="mt-4 text-slate-300">Fetching technician details.</p>
-            </div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-panel p-8 text-center">
+              <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">Loading profile</p>
+              <p className="mt-4 text-text-muted">Fetching technician details.</p>
+            </motion.div>
           ) : errorMessage ? (
-            <div className="rounded-[32px] border border-rose-400/20 bg-rose-400/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-              <h1 className="font-display text-3xl font-bold text-white">Technician unavailable</h1>
-              <p className="mt-4 text-rose-100">{errorMessage}</p>
-            </div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-status-error/20 bg-status-error/10 p-8 text-center">
+              <h1 className="font-display text-3xl font-bold text-white tracking-tight">Technician unavailable</h1>
+              <p className="mt-4 text-status-error">{errorMessage}</p>
+            </motion.div>
           ) : (
             <TechnicianProfileCard
               technician={technician}

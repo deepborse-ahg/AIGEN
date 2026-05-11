@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const trackingSteps = [
   "pending",
   "negotiating",
@@ -26,63 +28,69 @@ function TrackingTimeline({ timeline, currentStatus }) {
         const isCurrent = item.status === currentStatus;
 
         return (
-          <div key={item.status} className="relative flex gap-4">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: index * 0.1 }}
+            key={item.status} 
+            className="relative flex gap-4"
+          >
             <div className="relative flex flex-col items-center">
               <div
-                className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border text-sm font-semibold transition duration-300 ${
+                className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border text-sm font-bold tracking-wider transition-all duration-300 ${
                   isCurrent
-                    ? "border-fuchsia-300/60 bg-gradient-to-br from-brand-pink via-brand-purple to-brand-blue text-white shadow-glow"
+                    ? "border-brand-cyan/40 bg-brand-indigo/30 text-brand-cyan shadow-glow"
                     : isComplete
-                      ? "border-emerald-300/30 bg-emerald-400/15 text-emerald-100"
-                      : "border-white/10 bg-white/5 text-slate-400"
+                      ? "border-status-success/30 bg-status-success/10 text-status-success"
+                      : "border-white/10 bg-white/5 text-text-subtle"
                 }`}
               >
                 {String(index + 1).padStart(2, "0")}
               </div>
               {index < timeline.length - 1 ? (
                 <div
-                  className={`mt-2 h-20 w-px ${
-                    isComplete ? "bg-gradient-to-b from-brand-blue to-brand-purple" : "bg-white/10"
+                  className={`mt-2 h-full min-h-[3rem] w-px ${
+                    isComplete ? "bg-gradient-to-b from-brand-indigo to-brand-cyan" : "bg-white/10"
                   }`}
                 />
               ) : null}
             </div>
 
             <div
-              className={`flex-1 rounded-[26px] border p-5 transition duration-300 ${
+              className={`flex-1 rounded-2xl border p-5 mb-4 transition-all duration-300 ${
                 isCurrent
-                  ? "border-white/20 bg-white/10 shadow-glow"
+                  ? "border-brand-indigo/30 bg-brand-indigo/10 shadow-[0_0_20px_rgba(99,102,241,0.15)]"
                   : isComplete
-                    ? "border-emerald-400/20 bg-emerald-400/10"
-                    : "border-white/10 bg-white/5"
+                    ? "border-status-success/20 bg-status-success/5"
+                    : "border-white/5 bg-white/[0.02]"
               }`}
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.24em] text-slate-400">
+                  <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">
                     {formatStatus(item.status)}
                   </p>
-                  <h3 className="mt-2 text-lg font-semibold text-white">{item.label}</h3>
+                  <h3 className="mt-2 text-lg font-bold text-white tracking-tight">{item.label}</h3>
                 </div>
                 <span
-                  className={`inline-flex w-fit rounded-full px-3 py-2 text-xs font-semibold ${
+                  className={`inline-flex w-fit rounded-lg px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] font-bold ${
                     isCurrent
-                      ? "bg-fuchsia-400/15 text-fuchsia-100"
+                      ? "bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/30"
                       : isComplete
-                        ? "bg-emerald-400/15 text-emerald-100"
-                        : "bg-white/5 text-slate-400"
+                        ? "bg-status-success/20 text-status-success border border-status-success/30"
+                        : "bg-white/10 text-text-subtle border border-white/10"
                   }`}
                 >
                   {isCurrent ? "Current" : isComplete ? "Completed" : "Upcoming"}
                 </span>
               </div>
 
-              <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
-              <p className="mt-3 text-xs uppercase tracking-[0.2em] text-slate-500">
+              <p className="mt-4 text-sm leading-relaxed text-text-muted">{item.description}</p>
+              <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.2em] text-text-subtle">
                 {item.timestamp ? new Date(item.timestamp).toLocaleString() : "Waiting for update"}
               </p>
             </div>
-          </div>
+          </motion.div>
         );
       })}
     </div>

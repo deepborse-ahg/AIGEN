@@ -1,40 +1,73 @@
 function BookingForm({ formData, onChange, onSubmit, technician, isSubmitting }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-sky-200 bg-white/90 p-4 shadow-soft backdrop-blur">
-      <div className="relative rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div className="glass-panel p-6 relative overflow-hidden group">
+      <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
+         <div className="w-48 h-48 rounded-full bg-brand-cyan blur-3xl"></div>
+      </div>
+      <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-8 z-10">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between border-b border-white/5 pb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">Booking Request</p>
-            <h1 className="mt-3 font-display text-4xl font-bold text-slate-900 sm:text-5xl">Reserve {technician.name}</h1>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-brand-cyan">Booking Request</p>
+            <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl tracking-tight">Reserve {technician.name}</h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-muted">
               Share your contact and service details. Next we connect this with live availability,
               pricing negotiation, and realtime chat.
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
-            <p className="text-xs uppercase tracking-[0.16em] text-slate-500">Estimated Range</p>
-            <p className="mt-2 text-lg font-semibold text-slate-900">{technician.priceRange}</p>
+          <div className="rounded-2xl border border-white/5 bg-white/[0.02] px-6 py-5 min-w-[160px]">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Estimated Range</p>
+            <p className="mt-2 text-2xl font-display font-bold text-brand-cyan">{technician.priceRange}</p>
           </div>
         </div>
 
-        <form className="mt-8 space-y-5" onSubmit={onSubmit}>
+        <form className="mt-8 space-y-6" onSubmit={onSubmit}>
           <div>
-            <label htmlFor="customer-name" className="mb-3 block text-sm font-semibold text-slate-800">Name</label>
-            <input id="customer-name" name="name" type="text" required value={formData.name} onChange={onChange} placeholder="Enter your full name" className="w-full rounded-xl border border-slate-300 bg-white px-5 py-4 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:shadow-[0_0_0_4px_rgba(56,189,248,0.12)]" />
+            <label htmlFor="customer-name" className="mb-3 block text-sm font-semibold text-text-main">Name</label>
+            <input 
+              id="customer-name" 
+              name="name" 
+              type="text" 
+              required 
+              value={formData.name} 
+              onChange={onChange} 
+              placeholder="Enter your full name" 
+              className="glass-input w-full" 
+            />
           </div>
 
           <div>
-            <label htmlFor="service-address" className="mb-3 block text-sm font-semibold text-slate-800">Address</label>
-            <input id="service-address" name="address" type="text" required value={formData.address} onChange={onChange} placeholder="Enter your service address" className="w-full rounded-xl border border-slate-300 bg-white px-5 py-4 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:shadow-[0_0_0_4px_rgba(56,189,248,0.12)]" />
+            <label htmlFor="service-address" className="mb-3 block text-sm font-semibold text-text-main">Address</label>
+            <input 
+              id="service-address" 
+              name="address" 
+              type="text" 
+              required 
+              value={formData.address} 
+              onChange={onChange} 
+              placeholder="Enter your service address" 
+              className="glass-input w-full" 
+            />
           </div>
 
           <div>
-            <label htmlFor="booking-problem" className="mb-3 block text-sm font-semibold text-slate-800">Problem</label>
-            <textarea id="booking-problem" name="problem" required value={formData.problem} onChange={onChange} placeholder="Describe the issue you want fixed" className="min-h-[180px] w-full rounded-xl border border-slate-300 bg-white px-5 py-4 text-base leading-7 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:shadow-[0_0_0_4px_rgba(56,189,248,0.12)]" />
+            <label htmlFor="booking-problem" className="mb-3 block text-sm font-semibold text-text-main">Problem</label>
+            <textarea 
+              id="booking-problem" 
+              name="problem" 
+              required 
+              value={formData.problem} 
+              onChange={onChange} 
+              placeholder="Describe the issue you want fixed" 
+              className="glass-input min-h-[180px] w-full" 
+            />
           </div>
 
-          <button type="submit" disabled={isSubmitting} className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 px-7 py-4 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5">
+          <button 
+            type="submit" 
+            disabled={isSubmitting} 
+            className="glass-button w-full sm:w-auto px-8 py-4 text-sm font-semibold text-text-main shadow-glow disabled:opacity-50 disabled:cursor-not-allowed"
+          >
             {isSubmitting ? "Confirming..." : "Confirm Booking"}
           </button>
         </form>

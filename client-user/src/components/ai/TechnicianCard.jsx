@@ -1,63 +1,67 @@
 import { Link, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
 
 function TechnicianCard({ technician, index }) {
   const location = useLocation();
 
   return (
-    <article
-      className="fade-up group relative overflow-hidden rounded-2xl border border-sky-200 bg-white/90 p-4 shadow-soft backdrop-blur transition hover:-translate-y-1 hover:shadow-lg"
-      style={{ animationDelay: `${index * 120}ms` }}
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.1 }}
+      className="glass-panel group relative overflow-hidden p-6"
     >
-      <div className="relative rounded-xl border border-slate-200 bg-white p-5">
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-indigo/5 to-brand-cyan/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+      <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 z-10">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-blue-600 text-lg font-bold text-white shadow-soft">
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-indigo/20 border border-brand-indigo/30 text-lg font-display font-bold text-brand-cyan shadow-glow">
               {technician.initials}
             </div>
             <div>
-              <h3 className="text-xl font-semibold text-slate-900">{technician.name}</h3>
-              <p className="mt-1 text-sm text-slate-600">{technician.specialty}</p>
+              <h3 className="text-xl font-display font-bold tracking-tight text-white">{technician.name}</h3>
+              <p className="mt-1 text-sm text-text-subtle">{technician.specialty}</p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-right">
-            <p className="text-xs uppercase tracking-[0.16em] text-emerald-700">Match</p>
-            <p className="mt-1 text-sm font-semibold text-emerald-700">{technician.matchScore}</p>
+          <div className="rounded-xl border border-status-success/30 bg-status-success/10 px-4 py-2 text-right shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-status-success">Match</p>
+            <p className="mt-1 text-sm font-bold text-status-success">{technician.matchScore}</p>
           </div>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs uppercase tracking-[0.14em] text-slate-500">Rating</p>
-            <p className="mt-2 text-lg font-semibold text-slate-900">{technician.rating}</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Rating</p>
+            <p className="mt-2 text-lg font-bold text-white tracking-tight">{technician.rating}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs uppercase tracking-[0.14em] text-slate-500">Experience</p>
-            <p className="mt-2 text-lg font-semibold text-slate-900">{technician.experience}</p>
+          <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Experience</p>
+            <p className="mt-2 text-lg font-bold text-white tracking-tight">{technician.experience}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs uppercase tracking-[0.14em] text-slate-500">Distance</p>
-            <p className="mt-2 text-lg font-semibold text-slate-900">{technician.distance}</p>
+          <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Distance</p>
+            <p className="mt-2 text-lg font-bold text-white tracking-tight">{technician.distance}</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs uppercase tracking-[0.14em] text-slate-500">Price Range</p>
-            <p className="mt-2 text-lg font-semibold text-slate-900">{technician.priceRange}</p>
+          <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Price Range</p>
+            <p className="mt-2 text-lg font-bold text-white tracking-tight">{technician.priceRange}</p>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl text-sm leading-7 text-slate-600">{technician.summary}</p>
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pt-5 border-t border-white/5">
+          <p className="max-w-2xl text-sm leading-relaxed text-text-muted">{technician.summary}</p>
 
           <Link
             to={`/technician/${technician.id}`}
             state={{ problemText: location.state?.problemText, technician }}
-            className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="glass-button px-6 py-3 text-sm font-semibold text-text-main hover:bg-white/10"
           >
             View Profile
           </Link>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 

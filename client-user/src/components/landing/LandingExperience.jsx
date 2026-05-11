@@ -1,16 +1,15 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, CirclePlay, ShieldCheck, Sparkles, Star } from "lucide-react";
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 
 const trusted = ["Stripe", "Linear", "Vercel", "Notion", "Framer", "Raycast"];
 
 const features = [
-  { title: "Smart Dispatch", text: "AI routing assigns the best technician in seconds.", wide: true },
-  { title: "Live Tracking", text: "Customers watch every status update in real-time." },
-  { title: "Instant Chat", text: "In-app communication reduces missed calls and delays." },
-  { title: "Revenue Pulse", text: "Clear analytics from booking to payout.", tall: true },
+  { title: "Smart Dispatch", text: "AI routing assigns the best technician in milliseconds.", wide: true },
+  { title: "Live Tracking", text: "Customers watch every status update on a live map." },
+  { title: "Instant Chat", text: "In-app communication eliminates missed calls." },
+  { title: "Revenue Pulse", text: "Clear analytics from booking to instant payout.", tall: true },
   { title: "Automated Reviews", text: "Post-service feedback loops improve quality instantly." }
 ];
 
@@ -21,20 +20,20 @@ const plans = [
 ];
 
 const faqs = [
-  ["How fast can we launch?", "Most teams go live in under 7 days with migration support."],
-  ["Can we keep our branding?", "Yes. White-label controls are available for every customer touchpoint."],
-  ["Does it support realtime updates?", "Yes, booking, chat, tracking and analytics update in real time."]
+  ["How fast can we launch?", "Most teams go live in under 7 days with our assisted migration."],
+  ["Can we keep our branding?", "Absolutely. White-label controls are available for every customer touchpoint."],
+  ["Does it support realtime updates?", "Yes, booking, chat, tracking, and analytics update with zero latency."]
 ];
 
 function Reveal({ children, delay = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-50px" });
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay }}
+      transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
@@ -42,22 +41,37 @@ function Reveal({ children, delay = 0 }) {
 }
 
 function MagneticButton({ children, to, primary }) {
-  const [style, setStyle] = useState({});
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const ref = useRef(null);
+
+  const handleMouse = (e) => {
+    const { clientX, clientY } = e;
+    const { height, width, left, top } = ref.current.getBoundingClientRect();
+    const middleX = clientX - (left + width / 2);
+    const middleY = clientY - (top + height / 2);
+    setPosition({ x: middleX * 0.1, y: middleY * 0.1 });
+  };
+
+  const reset = () => {
+    setPosition({ x: 0, y: 0 });
+  };
+
   return (
     <motion.div
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        const x = (e.clientX - (r.left + r.width / 2)) / 8;
-        const y = (e.clientY - (r.top + r.height / 2)) / 8;
-        setStyle({ transform: `translate(${x}px, ${y}px)` });
-      }}
-      onMouseLeave={() => setStyle({ transform: "translate(0px,0px)" })}
-      className="inline-flex"
+      ref={ref}
+      onMouseMove={handleMouse}
+      onMouseLeave={reset}
+      animate={{ x: position.x, y: position.y }}
+      transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
+      className="inline-block"
     >
       <Link
         to={to}
-        style={style}
-        className={`relative rounded-full px-6 py-3 text-sm font-semibold transition duration-300 ${primary ? "bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-[0_0_36px_rgba(139,92,246,0.4)]" : "border border-white/20 bg-white/5 text-zinc-100"}`}
+        className={`relative flex items-center justify-center rounded-2xl px-8 py-4 text-sm font-bold tracking-wide transition-all duration-300 ${
+          primary 
+            ? "bg-white text-base hover:scale-105 shadow-[0_0_40px_rgba(255,255,255,0.3)]" 
+            : "glass-button"
+        }`}
       >
         {children}
       </Link>
@@ -70,9 +84,9 @@ function Counter({ value, label }) {
   const inView = useInView(ref, { once: true });
   const n = useMemo(() => (inView ? value : 0), [inView, value]);
   return (
-    <div ref={ref} className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
-      <p className="text-3xl font-bold text-zinc-50">{n}+</p>
-      <p className="mt-2 text-sm text-zinc-400">{label}</p>
+    <div ref={ref} className="glass-panel p-8 text-center group transition-transform duration-500 hover:-translate-y-2">
+      <p className="text-5xl font-display font-bold text-white tracking-tighter group-hover:text-brand-cyan transition-colors">{n}+</p>
+      <p className="mt-3 text-sm font-medium tracking-wider uppercase text-text-subtle">{label}</p>
     </div>
   );
 }
@@ -80,158 +94,174 @@ function Counter({ value, label }) {
 function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5">
-      <button onClick={() => setOpen((v) => !v)} className="flex w-full items-center justify-between px-5 py-4 text-left">
-        <span className="font-medium text-zinc-100">{q}</span>
-        <ChevronDown className={`h-4 w-4 text-zinc-400 transition ${open ? "rotate-180" : ""}`} />
+    <div className="glass-card overflow-hidden">
+      <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between p-6 text-left transition-colors hover:bg-white/[0.02]">
+        <span className="font-semibold text-white text-lg tracking-tight">{q}</span>
+        <ChevronDown className={`h-5 w-5 text-text-muted transition-transform duration-300 ${open ? "rotate-180 text-brand-cyan" : ""}`} />
       </button>
-      {open && <p className="px-5 pb-4 text-sm text-zinc-400">{a}</p>}
+      <motion.div 
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        className="px-6 text-base text-text-muted leading-relaxed"
+      >
+        <p className="pb-6">{a}</p>
+      </motion.div>
     </div>
   );
 }
 
 export default function LandingExperience() {
   return (
-    <div className="relative mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-      <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#09090b]/70 px-6 pb-16 pt-24 sm:px-10">
-        <div className="aurora absolute inset-0 opacity-70" />
-        <div className="noise absolute inset-0 opacity-20" />
+    <div className="relative mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-panel/50 px-6 pb-24 pt-32 sm:px-12 backdrop-blur-2xl text-center">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.15),transparent_50%)]" />
+        
         <Reveal>
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs text-zinc-300">
-            <Sparkles className="h-3.5 w-3.5 text-violet-300" /> New: AI-powered service orchestration
-          </p>
-          <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-tight text-zinc-50 sm:text-6xl">
-            The operating system for
-            <span className="gradient-text"> modern field services</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-brand-indigo/30 bg-brand-indigo/10 px-4 py-2 text-xs font-semibold tracking-wide text-brand-indigo shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+            <Sparkles className="h-4 w-4" /> The future of service management
+          </div>
+          
+          <h1 className="mt-8 mx-auto max-w-5xl font-display text-5xl font-extrabold tracking-tighter text-white sm:text-7xl lg:text-8xl leading-[1.1]">
+            Operating system for <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-brand-indigo to-brand-purple animate-gradient-shift">modern services.</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-base text-zinc-400 sm:text-lg">
-            Deliver Apple-smooth customer experiences with real-time booking, intelligent dispatch, and high-trust execution.
+          
+          <p className="mt-8 mx-auto max-w-2xl text-lg text-text-muted sm:text-xl leading-relaxed">
+            Deliver Apple-smooth customer experiences with real-time booking, intelligent AI dispatch, and high-trust execution.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <MagneticButton to="/ai" primary>Start Free <ArrowRight className="ml-1 inline h-4 w-4" /></MagneticButton>
-            <MagneticButton to="/login"><CirclePlay className="mr-1 inline h-4 w-4" /> Watch Demo</MagneticButton>
+          
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+            <MagneticButton to="/ai" primary>Start Building <ArrowRight className="ml-2 inline h-5 w-5" /></MagneticButton>
+            <MagneticButton to="/login"><CirclePlay className="mr-2 inline h-5 w-5 text-brand-cyan" /> Watch Keynote</MagneticButton>
+          </div>
+        </Reveal>
+
+        {/* Floating Mockup Preview */}
+        <Reveal delay={0.2}>
+          <div className="mt-20 mx-auto max-w-5xl relative">
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-cyan via-brand-indigo to-brand-purple opacity-20 blur-2xl" />
+            <div className="relative rounded-2xl border border-white/10 bg-base/80 p-2 shadow-2xl backdrop-blur-xl">
+              <div className="h-64 sm:h-96 w-full rounded-xl border border-white/5 bg-surface flex items-center justify-center overflow-hidden relative">
+                {/* Abstract Dashboard UI */}
+                <div className="absolute inset-0 bg-hero-grid opacity-20" />
+                <div className="flex gap-4 p-8 w-full h-full opacity-60">
+                   <div className="w-64 h-full rounded-lg border border-white/10 bg-white/5" />
+                   <div className="flex-1 flex flex-col gap-4">
+                      <div className="w-full h-24 rounded-lg border border-white/10 bg-white/5" />
+                      <div className="w-full flex-1 rounded-lg border border-brand-indigo/20 bg-brand-indigo/5" />
+                   </div>
+                </div>
+              </div>
+            </div>
           </div>
         </Reveal>
       </section>
 
-      <Reveal delay={0.06}>
-        <section className="mt-10">
-          <p className="text-center text-xs uppercase tracking-[0.25em] text-zinc-500">Trusted by modern teams</p>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      {/* Trusted By */}
+      <Reveal delay={0.1}>
+        <section className="mt-24">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-text-subtle">Trusted by forward-thinking teams</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-6 opacity-60 grayscale transition-all hover:grayscale-0">
             {trusted.map((name) => (
-              <div key={name} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center text-sm text-zinc-300">{name}</div>
+              <span key={name} className="font-display text-2xl font-bold tracking-tight text-white">{name}</span>
             ))}
           </div>
         </section>
       </Reveal>
 
-      <section className="mt-14">
-        <Reveal><h2 className="text-3xl font-bold text-zinc-50 sm:text-4xl">Features Bento Grid</h2></Reveal>
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-6">
+      {/* Bento Grid Features */}
+      <section className="mt-32">
+        <Reveal><h2 className="font-display text-4xl font-bold tracking-tighter text-white sm:text-5xl text-center mb-12">Engineered for scale.</h2></Reveal>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-6">
           {features.map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.04}>
+            <Reveal key={item.title} delay={i * 0.1}>
               <motion.div
-                whileHover={{ y: -6, rotateX: 2, rotateY: -2 }}
-                className={`group h-full rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl ${item.wide ? "md:col-span-4" : "md:col-span-2"} ${item.tall ? "md:row-span-2" : ""}`}
+                whileHover={{ y: -5, scale: 1.01 }}
+                className={`group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-panel/40 p-8 backdrop-blur-xl transition-colors hover:bg-white/[0.03] ${item.wide ? "md:col-span-4" : "md:col-span-2"} ${item.tall ? "md:row-span-2" : ""}`}
               >
-                <ShieldCheck className="h-5 w-5 text-cyan-300" />
-                <h3 className="mt-4 text-lg font-semibold text-zinc-100">{item.title}</h3>
-                <p className="mt-2 text-sm text-zinc-400">{item.text}</p>
+                <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-indigo/20 blur-3xl transition-all group-hover:bg-brand-cyan/20" />
+                <ShieldCheck className="h-8 w-8 text-brand-cyan" />
+                <h3 className="mt-6 font-display text-2xl font-bold text-white tracking-tight">{item.title}</h3>
+                <p className="mt-3 text-base text-text-muted leading-relaxed">{item.text}</p>
               </motion.div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <Reveal>
-        <section className="mt-14 grid gap-6 rounded-3xl border border-white/10 bg-white/5 p-6 lg:grid-cols-2">
-          <div>
-            <h3 className="text-3xl font-bold text-zinc-50">Interactive Product Showcase</h3>
-            <p className="mt-3 text-zinc-400">One dashboard for booking, technician operations, revenue, and customer experience.</p>
-            <div className="mt-5 space-y-3">
-              {["Realtime booking funnel", "AI urgency scoring", "Built-in chat and notifications"].map((it) => (
-                <div key={it} className="flex items-center gap-2 text-sm text-zinc-300"><Check className="h-4 w-4 text-violet-300" /> {it}</div>
-              ))}
-            </div>
-          </div>
-          <motion.div whileHover={{ scale: 1.01 }} className="relative rounded-2xl border border-violet-300/30 bg-gradient-to-br from-violet-500/20 via-transparent to-cyan-400/20 p-5">
-            <div className="absolute inset-0 rounded-2xl border border-violet-200/20 shadow-[0_0_45px_rgba(124,58,237,0.22)]" />
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div className="skeleton h-24 rounded-xl border border-white/10 bg-black/30" />
-              <div className="skeleton h-24 rounded-xl border border-white/10 bg-black/30" />
-              <div className="skeleton col-span-2 h-40 rounded-xl border border-white/10 bg-black/30" />
-            </div>
-          </motion.div>
-        </section>
-      </Reveal>
-
-      <section className="mt-14 grid gap-4 sm:grid-cols-3">
-        <Counter value={12000} label="Bookings processed" />
-        <Counter value={98} label="CSAT score" />
-        <Counter value={42} label="Average response time (mins)" />
+      {/* Stats */}
+      <section className="mt-32 grid gap-6 sm:grid-cols-3">
+        <Counter value={12000} label="Bookings Processed" />
+        <Counter value={99} label="CSAT Score" />
+        <Counter value={15} label="Avg Response (Min)" />
       </section>
 
+      {/* Pricing */}
       <Reveal>
-        <section className="mt-14">
-          <h3 className="text-3xl font-bold text-zinc-50">Testimonials</h3>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {["Operations Lead", "Founder", "Head of CX"].map((role, i) => (
-              <div key={role} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <Star className="h-4 w-4 text-violet-300" />
-                <p className="mt-3 text-sm text-zinc-300">“GEN-SERV gave us startup speed with enterprise polish.”</p>
-                <p className="mt-4 text-xs text-zinc-500">{role}</p>
-              </div>
-            ))}
+        <section className="mt-32">
+          <div className="text-center mb-12">
+            <h2 className="font-display text-4xl font-bold tracking-tighter text-white sm:text-5xl">Simple, transparent pricing.</h2>
           </div>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section className="mt-14">
-          <h3 className="text-3xl font-bold text-zinc-50">Pricing</h3>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-3">
             {plans.map((p) => (
-              <div key={p.name} className={`rounded-2xl border p-6 ${p.featured ? "border-violet-400/60 bg-violet-500/10 shadow-[0_0_36px_rgba(139,92,246,0.35)]" : "border-white/10 bg-white/5"}`}>
-                <p className="text-sm text-zinc-300">{p.name}</p>
-                <p className="mt-2 text-4xl font-bold text-zinc-50">{p.price}<span className="text-base text-zinc-400">/mo</span></p>
-                <p className="mt-3 text-sm text-zinc-400">{p.text}</p>
-                <button className="mt-5 w-full rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-sm text-zinc-100 transition hover:bg-white/10">Choose plan</button>
+              <div key={p.name} className={`relative overflow-hidden rounded-3xl border p-8 transition-transform duration-500 hover:-translate-y-2 ${p.featured ? "border-brand-indigo/50 bg-brand-indigo/10 shadow-[0_0_40px_rgba(99,102,241,0.15)]" : "border-white/10 bg-panel/50 backdrop-blur-sm"}`}>
+                {p.featured && <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-brand-cyan to-brand-indigo" />}
+                <p className="text-sm font-bold uppercase tracking-widest text-brand-cyan">{p.name}</p>
+                <div className="mt-4 flex items-baseline text-5xl font-display font-extrabold text-white">
+                  {p.price}
+                  <span className="ml-1 text-xl font-medium text-text-subtle">/mo</span>
+                </div>
+                <p className="mt-4 text-base text-text-muted">{p.text}</p>
+                <button className={`mt-8 w-full rounded-xl py-4 text-sm font-bold tracking-wide transition-all ${p.featured ? "bg-white text-base hover:scale-105" : "border border-white/20 bg-white/5 text-white hover:bg-white/10"}`}>
+                  Get Started
+                </button>
               </div>
             ))}
           </div>
         </section>
       </Reveal>
 
+      {/* FAQ */}
       <Reveal>
-        <section className="mt-14 grid gap-4 md:grid-cols-2">
-          <div>
-            <h3 className="text-3xl font-bold text-zinc-50">Frequently asked questions</h3>
-            <p className="mt-3 text-zinc-400">Everything you need before launching.</p>
-          </div>
-          <div className="space-y-3">
+        <section className="mt-32 mx-auto max-w-4xl">
+          <h2 className="font-display text-4xl font-bold tracking-tighter text-white sm:text-5xl text-center mb-12">Frequently Asked Questions</h2>
+          <div className="space-y-4">
             {faqs.map(([q, a]) => <FAQItem key={q} q={q} a={a} />)}
           </div>
         </section>
       </Reveal>
 
+      {/* CTA */}
       <Reveal>
-        <section className="mt-14 rounded-3xl border border-white/10 bg-gradient-to-r from-violet-600/30 to-cyan-500/20 p-8 text-center">
-          <h3 className="text-3xl font-bold text-zinc-50">Ship premium service experiences</h3>
-          <p className="mx-auto mt-3 max-w-xl text-zinc-300">Join the next generation of service-first companies building trust through exceptional operations.</p>
-          <div className="mt-6">
-            <MagneticButton to="/ai" primary>Get Started</MagneticButton>
+        <section className="mt-32 relative overflow-hidden rounded-[3rem] border border-brand-indigo/20 bg-gradient-to-br from-brand-indigo/20 via-base to-brand-cyan/10 p-16 text-center shadow-glow backdrop-blur-3xl">
+          <div className="absolute inset-0 noise-overlay opacity-50" />
+          <h2 className="relative z-10 font-display text-4xl font-bold tracking-tighter text-white sm:text-6xl">Ready to revolutionize <br/> your operations?</h2>
+          <p className="relative z-10 mx-auto mt-6 max-w-2xl text-lg text-text-muted">Join the elite service teams building the future on GEN-SERV.</p>
+          <div className="relative z-10 mt-10">
+            <MagneticButton to="/ai" primary>Deploy Now</MagneticButton>
           </div>
         </section>
       </Reveal>
 
-      <footer className="mt-14 border-t border-white/10 py-8 text-sm text-zinc-500">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p>© {new Date().getFullYear()} GEN-SERV</p>
-          <div className="flex gap-4">
-            <a href="#!" className="hover:text-zinc-300">Privacy</a>
-            <a href="#!" className="hover:text-zinc-300">Terms</a>
-            <a href="#!" className="hover:text-zinc-300">Contact</a>
+      {/* Footer */}
+      <footer className="mt-24 border-t border-white/10 pt-12 pb-8">
+        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div className="flex items-center gap-3">
+             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white">
+                <span className="font-display font-bold text-base">G</span>
+             </div>
+             <span className="font-display font-bold text-white tracking-tight">GEN-SERV</span>
           </div>
+          <div className="flex gap-8 text-sm font-medium text-text-subtle">
+            <a href="#!" className="transition-colors hover:text-white">Product</a>
+            <a href="#!" className="transition-colors hover:text-white">Customers</a>
+            <a href="#!" className="transition-colors hover:text-white">Pricing</a>
+            <a href="#!" className="transition-colors hover:text-white">Changelog</a>
+          </div>
+        </div>
+        <div className="mt-12 text-center text-sm text-text-muted">
+          © {new Date().getFullYear()} GEN-SERV Inc. All rights reserved.
         </div>
       </footer>
     </div>

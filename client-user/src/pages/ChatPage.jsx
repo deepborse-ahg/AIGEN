@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 
 import ChatBox from "../components/chat/ChatBox";
 import ParticleField from "../components/home/ParticleField";
@@ -17,12 +18,12 @@ const ChatBoxComponent =
   typeof ChatBox === "function"
     ? ChatBox
     : ({ messages = [] }) => (
-        <div className="rounded-[32px] border border-white/10 bg-white/10 p-5 shadow-soft backdrop-blur-2xl">
-          <div className="rounded-[28px] border border-white/10 bg-slate-950/45 p-5">
+        <div className="glass-panel p-5">
+          <div className="glass-card border-white/[0.05] bg-surface/40 p-5">
             <p className="text-white">Chat is loading in fallback mode.</p>
             <div className="mt-4 space-y-3">
               {messages.map((message, index) => (
-                <div key={message.id ?? index} className="rounded-[20px] border border-white/10 bg-white/5 p-3 text-sm text-slate-200">
+                <div key={message.id ?? index} className="rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-text-muted">
                   {message.text}
                 </div>
               ))}
@@ -105,57 +106,60 @@ function ChatPage() {
     <ShellComponent>
       <section className="relative isolate px-4 py-12 sm:px-6 lg:px-8">
         <ParticleComponent />
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl relative z-10">
           <div className="mb-6 flex justify-end">
             <Link
               to={booking ? buildUserAppUrl(`/tracking/${booking.id}`) : buildUserAppUrl("/")}
-              className="inline-flex rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:scale-[1.03] hover:bg-white/10"
+              className="glass-button px-5 py-3 text-sm font-semibold text-text-main"
             >
               View tracking
             </Link>
           </div>
 
           {isLoading ? (
-            <div className="rounded-[32px] border border-white/10 bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-              <p className="text-sm uppercase tracking-[0.24em] text-brand-blue">Loading chat</p>
-              <p className="mt-4 text-slate-300">Syncing the latest conversation history.</p>
-            </div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-panel p-8 text-center">
+              <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">Loading chat</p>
+              <p className="mt-4 text-text-muted">Syncing the latest conversation history.</p>
+            </motion.div>
           ) : errorMessage && !booking ? (
-            <div className="rounded-[32px] border border-rose-400/20 bg-rose-400/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-              <h1 className="font-display text-3xl font-bold text-white">Chat unavailable</h1>
-              <p className="mt-4 text-rose-100">{errorMessage}</p>
-            </div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-status-error/20 bg-status-error/10 p-8 text-center">
+              <h1 className="font-display text-3xl font-bold text-white tracking-tight">Chat unavailable</h1>
+              <p className="mt-4 text-status-error">{errorMessage}</p>
+            </motion.div>
           ) : (
-            <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
-              <div className="rounded-[32px] border border-white/10 bg-white/10 p-5 shadow-soft backdrop-blur-2xl">
-                <div className="rounded-[28px] border border-white/10 bg-slate-950/45 p-6">
-                  <p className="text-xs uppercase tracking-[0.24em] text-brand-blue">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
+              <div className="glass-panel p-6 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
+                   <div className="w-32 h-32 rounded-full bg-brand-indigo blur-3xl"></div>
+                </div>
+                <div className="glass-card p-6 border-white/[0.05] bg-surface/40 relative z-10">
+                  <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">
                     Booking context
                   </p>
-                  <h1 className="mt-4 font-display text-3xl font-bold text-white">
+                  <h1 className="mt-4 font-display text-3xl font-bold text-white tracking-tight">
                     {booking.technicianName}
                   </h1>
-                  <p className="mt-2 text-sm text-slate-400">{booking.technicianSpecialty}</p>
+                  <p className="mt-2 text-sm text-text-subtle">{booking.technicianSpecialty}</p>
 
                   <div className="mt-6 space-y-4">
-                    <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                      <p className="text-sm text-slate-400">Current booking status</p>
-                      <p className="mt-2 text-lg font-semibold capitalize text-white">
+                    <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <p className="text-sm text-text-subtle">Current booking status</p>
+                      <p className="mt-2 text-lg font-semibold capitalize text-brand-cyan">
                         {booking.status.replaceAll("_", " ")}
                       </p>
                     </div>
-                    <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                      <p className="text-sm text-slate-400">Issue summary</p>
-                      <p className="mt-2 text-base leading-7 text-white">{booking.problem}</p>
+                    <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <p className="text-sm text-text-subtle">Issue summary</p>
+                      <p className="mt-2 text-base leading-relaxed text-white">{booking.problem}</p>
                     </div>
-                    <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                      <p className="text-sm text-slate-400">Scheduled</p>
-                      <p className="mt-2 text-base leading-7 text-white">{booking.scheduledFor}</p>
+                    <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <p className="text-sm text-text-subtle">Scheduled</p>
+                      <p className="mt-2 text-base leading-relaxed text-white">{booking.scheduledFor}</p>
                     </div>
                   </div>
 
                   {errorMessage ? (
-                    <div className="mt-4 rounded-[20px] border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">
+                    <div className="mt-4 rounded-xl border border-status-error/20 bg-status-error/10 px-4 py-3 text-sm text-status-error">
                       {errorMessage}
                     </div>
                   ) : null}
@@ -163,7 +167,7 @@ function ChatPage() {
               </div>
 
               <ChatBoxComponent messages={messages} onSend={handleSend} isSending={isSending} />
-            </div>
+            </motion.div>
           )}
         </div>
       </section>

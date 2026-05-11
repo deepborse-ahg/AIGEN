@@ -1,23 +1,36 @@
+import { motion } from "framer-motion";
+
 function DataTable({ columns, rows, actions }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-sky-200 bg-white/90 shadow-soft backdrop-blur">
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <motion.div 
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="glass-panel overflow-hidden"
+    >
+      <div className="overflow-x-auto rounded-xl border border-white/[0.05] bg-surface/40">
         <table className="min-w-full">
-          <thead className="border-b border-slate-200 bg-sky-50/80">
+          <thead className="border-b border-white/10 bg-brand-indigo/5">
             <tr>
               {columns.map((column) => (
-                <th key={column.key} className="px-5 py-4 text-left text-xs uppercase tracking-[0.16em] text-slate-600">
+                <th key={column.key} className="px-5 py-4 text-left text-xs uppercase tracking-[0.2em] font-medium text-text-subtle">
                   {column.label}
                 </th>
               ))}
-              {actions ? <th className="px-5 py-4 text-left text-xs uppercase tracking-[0.16em] text-slate-600">Actions</th> : null}
+              {actions ? <th className="px-5 py-4 text-left text-xs uppercase tracking-[0.2em] font-medium text-text-subtle">Actions</th> : null}
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
-              <tr key={row.id} className="border-b border-slate-100 transition hover:bg-sky-50/60 last:border-b-0">
+            {rows.map((row, i) => (
+              <motion.tr 
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: i * 0.05 }}
+                key={row.id} 
+                className="border-b border-white/[0.05] transition-colors hover:bg-white/5 last:border-b-0"
+              >
                 {columns.map((column) => (
-                  <td key={column.key} className="px-5 py-4 text-sm text-slate-800">
+                  <td key={column.key} className="px-5 py-4 text-sm font-medium text-text-muted">
                     {row[column.key]}
                   </td>
                 ))}
@@ -30,8 +43,8 @@ function DataTable({ columns, rows, actions }) {
                           type="button"
                           onClick={action.onClick}
                           className={action.variant === "primary"
-                            ? "rounded-full bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-soft"
-                            : "rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700"}
+                            ? "glass-button bg-brand-indigo/20 border-brand-indigo/30 hover:bg-brand-indigo/40 px-4 py-2 text-xs font-semibold text-brand-cyan shadow-glow"
+                            : "glass-button px-4 py-2 text-xs font-semibold text-text-muted"}
                         >
                           {action.label}
                         </button>
@@ -39,12 +52,12 @@ function DataTable({ columns, rows, actions }) {
                     </div>
                   </td>
                 ) : null}
-              </tr>
+              </motion.tr>
             ))}
           </tbody>
         </table>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

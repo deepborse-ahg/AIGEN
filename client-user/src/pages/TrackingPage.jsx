@@ -1,5 +1,6 @@
 import { Link, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 
 import ParticleField from "../components/home/ParticleField";
 import AppShell from "../components/layout/AppShell";
@@ -30,10 +31,10 @@ const TimelineComponent =
       {timeline.map((item, index) => (
         <div
           key={`${item.status}-${index}`}
-          className="rounded-[24px] border border-white/10 bg-white/5 p-4 text-white"
+          className="rounded-xl border border-white/10 bg-white/5 p-4 text-white"
         >
           <p className="text-sm font-semibold capitalize">{item.status?.replaceAll("_", " ")}</p>
-          <p className="mt-2 text-sm text-slate-300">{item.description}</p>
+          <p className="mt-2 text-sm text-text-subtle">{item.description}</p>
         </div>
       ))}
     </div>
@@ -92,12 +93,12 @@ function TrackingPage() {
     <ShellComponent>
       <section className="relative isolate px-4 py-12 sm:px-6 lg:px-8">
         <ParticleComponent />
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl relative z-10">
           <div className="mb-6 flex justify-end">
             <div className="flex gap-3">
               <LinkComponent
                 to={booking ? buildUserAppUrl(`/chat/${booking.id}`) : buildUserAppUrl("/")}
-                className="inline-flex rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:scale-[1.03] hover:bg-white/10"
+                className="glass-button px-5 py-3 text-sm font-semibold text-text-main"
               >
                 Open chat
               </LinkComponent>
@@ -116,7 +117,7 @@ function TrackingPage() {
                       setIsSubmittingReview(false);
                     }
                   }}
-                  className="inline-flex rounded-full bg-gradient-to-r from-brand-pink via-brand-purple to-brand-blue px-5 py-3 text-sm font-semibold text-white"
+                  className="glass-button bg-brand-indigo/20 border-brand-indigo/30 hover:bg-brand-indigo/40 px-5 py-3 text-sm font-semibold text-brand-cyan shadow-glow"
                 >
                   {reviewSubmitted ? "Review submitted" : isSubmittingReview ? "Submitting..." : "Submit review"}
                 </button>
@@ -125,57 +126,63 @@ function TrackingPage() {
           </div>
 
           {isLoading ? (
-            <div className="rounded-[32px] border border-white/10 bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-              <p className="text-sm uppercase tracking-[0.24em] text-brand-blue">Loading tracking</p>
-              <p className="mt-4 text-slate-300">Fetching the latest technician and status updates.</p>
-            </div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-panel p-8 text-center">
+              <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">Loading tracking</p>
+              <p className="mt-4 text-text-muted">Fetching the latest technician and status updates.</p>
+            </motion.div>
           ) : errorMessage ? (
-            <div className="rounded-[32px] border border-rose-400/20 bg-rose-400/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-              <h1 className="font-display text-3xl font-bold text-white">Tracking unavailable</h1>
-              <p className="mt-4 text-rose-100">{errorMessage}</p>
-            </div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-status-error/20 bg-status-error/10 p-8 text-center">
+              <h1 className="font-display text-3xl font-bold text-white tracking-tight">Tracking unavailable</h1>
+              <p className="mt-4 text-status-error">{errorMessage}</p>
+            </motion.div>
           ) : (
-            <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
               <div className="space-y-6">
-                <div className="rounded-[32px] border border-white/10 bg-white/10 p-5 shadow-soft backdrop-blur-2xl">
-                  <div className="rounded-[28px] border border-white/10 bg-slate-950/45 p-6">
-                    <p className="text-xs uppercase tracking-[0.24em] text-brand-blue">
+                <div className="glass-panel p-6 relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
+                     <div className="w-32 h-32 rounded-full bg-brand-indigo blur-3xl"></div>
+                  </div>
+                  <div className="glass-card p-6 border-white/[0.05] bg-surface/40 relative z-10">
+                    <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">
                       Tracking Overview
                     </p>
-                    <h1 className="mt-4 font-display text-4xl font-bold text-white">
+                    <h1 className="mt-4 font-display text-4xl font-bold text-white tracking-tight">
                       {booking.technicianName}
                     </h1>
-                    <p className="mt-2 text-sm text-slate-400">{booking.technicianSpecialty}</p>
+                    <p className="mt-2 text-sm text-text-subtle">{booking.technicianSpecialty}</p>
 
                     <div className="mt-6 space-y-4">
-                      <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                        <p className="text-sm text-slate-400">Current status</p>
-                        <p className="mt-2 text-xl font-semibold capitalize text-white">
+                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                        <p className="text-sm text-text-subtle">Current status</p>
+                        <p className="mt-2 text-xl font-semibold capitalize text-brand-cyan">
                           {booking.status.replaceAll("_", " ")}
                         </p>
                       </div>
-                      <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                        <p className="text-sm text-slate-400">Scheduled visit</p>
+                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                        <p className="text-sm text-text-subtle">Scheduled visit</p>
                         <p className="mt-2 text-xl font-semibold text-white">{booking.scheduledFor}</p>
                       </div>
-                      <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                        <p className="text-sm text-slate-400">Problem</p>
-                        <p className="mt-2 text-base leading-7 text-white">{booking.problem}</p>
+                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                        <p className="text-sm text-text-subtle">Problem</p>
+                        <p className="mt-2 text-base leading-relaxed text-white">{booking.problem}</p>
                       </div>
-                      <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                        <p className="text-sm text-slate-400">Service address</p>
-                        <p className="mt-2 text-base leading-7 text-white">{booking.address}</p>
+                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                        <p className="text-sm text-text-subtle">Service address</p>
+                        <p className="mt-2 text-base leading-relaxed text-white">{booking.address}</p>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-[32px] border border-white/10 bg-white/10 p-5 shadow-soft backdrop-blur-2xl">
-                <div className="rounded-[28px] border border-white/10 bg-slate-950/45 p-6">
-                  <p className="text-xs uppercase tracking-[0.24em] text-brand-blue">Timeline</p>
-                  <h2 className="mt-4 text-2xl font-semibold text-white">Job progress</h2>
-                  <p className="mt-3 text-sm leading-7 text-slate-300">
+              <div className="glass-panel p-6 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
+                   <div className="w-32 h-32 rounded-full bg-brand-cyan blur-3xl"></div>
+                </div>
+                <div className="glass-card p-6 border-white/[0.05] bg-surface/40 relative z-10">
+                  <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">Timeline</p>
+                  <h2 className="mt-4 font-display text-2xl font-bold text-white tracking-tight">Job progress</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-text-muted">
                     Follow the booking from request creation through completion. The highlighted
                     step reflects the most recent update.
                   </p>
@@ -184,16 +191,16 @@ function TrackingPage() {
                     <TimelineComponent timeline={booking.timeline} currentStatus={booking.status} />
                   </div>
                   {booking.status === "completed" && !reviewSubmitted ? (
-                    <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-sm text-white">Rate your technician</p>
-                      <div className="mt-2 flex gap-2">
+                    <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
+                      <p className="text-sm font-semibold text-white">Rate your technician</p>
+                      <div className="mt-3 flex gap-2">
                         {[1, 2, 3, 4, 5].map((value) => (
                           <button
                             key={value}
                             type="button"
                             onClick={() => setReviewRating(value)}
-                            className={`rounded-full px-3 py-1 text-sm ${
-                              reviewRating === value ? "bg-brand-blue text-white" : "bg-white/10 text-slate-200"
+                            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+                              reviewRating === value ? "bg-brand-indigo/30 text-brand-cyan border border-brand-indigo/30" : "bg-white/5 text-text-subtle hover:bg-white/10 border border-transparent"
                             }`}
                           >
                             {value}
@@ -204,13 +211,14 @@ function TrackingPage() {
                         value={reviewComment}
                         onChange={(event) => setReviewComment(event.target.value)}
                         placeholder="Share your experience"
-                        className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white"
+                        className="glass-input mt-4 w-full"
+                        rows={3}
                       />
                     </div>
                   ) : null}
                 </div>
               </div>
-            </div>
+            </motion.div>
           )}
         </div>
       </section>

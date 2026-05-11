@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
 import AppShell from "../components/layout/AppShell";
+import ParticleField from "../components/home/ParticleField";
 import { registerUserAccount, redirectByRole } from "../services/authService";
 
 function UserRegisterPage() {
@@ -43,39 +45,47 @@ function UserRegisterPage() {
 
   return (
     <AppShell>
-      <section className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="rounded-[32px] border border-white/10 bg-white/10 p-5 shadow-soft backdrop-blur-2xl">
-          <div className="rounded-[28px] border border-white/10 bg-slate-950/45 p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-4">
+      <section className="relative isolate min-h-[calc(100vh-96px)] flex items-center mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+        <ParticleField />
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="glass-panel w-full p-6 relative overflow-hidden group z-10"
+        >
+          <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
+             <div className="w-48 h-48 rounded-full bg-brand-cyan blur-3xl"></div>
+          </div>
+          <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-10 z-10">
+            <div className="flex items-center justify-between gap-4 border-b border-white/5 pb-6">
               <div>
-                <p className="text-xs uppercase tracking-[0.28em] text-brand-blue">User Signup</p>
-                <h1 className="mt-3 text-3xl font-semibold text-white">Create your account</h1>
+                <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">User Signup</p>
+                <h1 className="mt-3 font-display text-3xl font-bold text-white tracking-tight">Create your account</h1>
               </div>
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="glass-button px-5 py-2 text-sm font-semibold text-text-main hover:bg-white/10"
               >
                 Back
               </button>
             </div>
 
-            <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+            <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
               <div>
-                <label htmlFor="name" className="mb-3 block text-sm font-semibold text-white">Name</label>
+                <label htmlFor="name" className="mb-3 block text-sm font-semibold text-text-main">Name</label>
                 <input
                   id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-[24px] border border-white/10 bg-white/5 px-5 py-4 text-white outline-none placeholder:text-slate-500 focus:border-brand-blue/50"
+                  className="glass-input w-full"
                   placeholder="Enter your full name"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-3 block text-sm font-semibold text-white">Email</label>
+                <label htmlFor="email" className="mb-3 block text-sm font-semibold text-text-main">Email</label>
                 <input
                   id="email"
                   name="email"
@@ -83,13 +93,13 @@ function UserRegisterPage() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-[24px] border border-white/10 bg-white/5 px-5 py-4 text-white outline-none placeholder:text-slate-500 focus:border-brand-blue/50"
+                  className="glass-input w-full"
                   placeholder="Enter your email"
                 />
               </div>
 
               <div>
-                <label htmlFor="password" className="mb-3 block text-sm font-semibold text-white">Password</label>
+                <label htmlFor="password" className="mb-3 block text-sm font-semibold text-text-main">Password</label>
                 <input
                   id="password"
                   name="password"
@@ -98,50 +108,52 @@ function UserRegisterPage() {
                   onChange={handleChange}
                   minLength={8}
                   required
-                  className="w-full rounded-[24px] border border-white/10 bg-white/5 px-5 py-4 text-white outline-none placeholder:text-slate-500 focus:border-brand-blue/50"
+                  className="glass-input w-full"
                   placeholder="Minimum 8 characters"
                 />
               </div>
 
               <div>
-                <label htmlFor="address" className="mb-3 block text-sm font-semibold text-white">Address (optional)</label>
+                <label htmlFor="address" className="mb-3 block text-sm font-semibold text-text-main">Address (optional)</label>
                 <input
                   id="address"
                   name="address"
                   value={formData.address}
                   onChange={handleChange}
-                  className="w-full rounded-[24px] border border-white/10 bg-white/5 px-5 py-4 text-white outline-none placeholder:text-slate-500 focus:border-brand-blue/50"
+                  className="glass-input w-full"
                   placeholder="Enter your address"
                 />
               </div>
 
               {errorMessage ? (
-                <div className="rounded-[22px] border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">
+                <div className="rounded-xl border border-status-error/20 bg-status-error/10 px-5 py-4 text-sm text-status-error shadow-[0_0_15px_rgba(239,68,68,0.1)]">
                   {errorMessage}
                 </div>
               ) : null}
 
               {successMessage ? (
-                <div className="rounded-[22px] border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100">
+                <div className="rounded-xl border border-status-success/30 bg-status-success/10 px-5 py-4 text-sm text-status-success shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                   {successMessage}
                 </div>
               ) : null}
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-brand-pink via-brand-purple to-brand-blue px-7 py-4 text-sm font-semibold text-white shadow-glow transition hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-75"
-              >
-                {isSubmitting ? "Creating account..." : "Create Account"}
-              </button>
+              <div className="pt-4 border-t border-white/5 space-y-6">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="glass-button w-full px-8 py-4 text-sm font-semibold text-text-main shadow-glow disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isSubmitting ? "Creating account..." : "Create Account"}
+                </button>
 
-              <p className="text-sm text-slate-300">
-                Already have an account?{" "}
-                <Link to="/login" className="font-semibold text-brand-blue">Login</Link>
-              </p>
+                <p className="text-sm text-text-muted text-center">
+                  Already have an account?{" "}
+                  <Link to="/login" className="font-semibold text-brand-cyan hover:text-white transition-colors">Login</Link>
+                </p>
+              </div>
             </form>
           </div>
-        </div>
+        </motion.div>
       </section>
     </AppShell>
   );

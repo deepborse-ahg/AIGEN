@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 import StatsCard from "../../components/admin/dashboard/StatsCard";
 import DashboardLayout from "../../components/admin/layout/DashboardLayout";
@@ -28,15 +29,30 @@ function DashboardPage() {
       subtitle="Monitor marketplace health, operational load, and technician approval workflow from one control center."
     >
       {errorMessage ? (
-        <div className="rounded-[28px] border border-rose-400/20 bg-rose-400/10 p-6 text-rose-100">
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="rounded-xl border border-status-error/20 bg-status-error/10 p-6 text-status-error shadow-[0_0_15px_rgba(239,68,68,0.1)]"
+        >
           {errorMessage}
-        </div>
+        </motion.div>
       ) : overview ? (
-        <div className="grid gap-4 md:grid-cols-3">
+        <motion.div 
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: { staggerChildren: 0.1 }
+            }
+          }}
+          className="grid gap-6 md:grid-cols-3"
+        >
           {overview.stats.map((item) => (
             <StatsCard key={item.label} label={item.label} value={item.value} hint={item.hint} />
           ))}
-        </div>
+        </motion.div>
       ) : null}
     </DashboardLayout>
   );
