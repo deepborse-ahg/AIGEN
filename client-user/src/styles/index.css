@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #fafafa;
+  background: #09090b;
+  font-family: "Inter", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #09090b;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+#root { min-height: 100vh; }
+.gradient-text {
+  background: linear-gradient(110deg, #c4b5fd 0%, #7c3aed 45%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 8s ease infinite;
+  background-size: 200% 200%;
+}
+
+.aurora {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(124,58,237,0.35), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(6,182,212,0.28), transparent 35%),
+    radial-gradient(circle at 45% 80%, rgba(139,92,246,0.26), transparent 40%);
+  animation: auroraMove 14s ease-in-out infinite;
+}
+
+.noise {
+  background-image: radial-gradient(rgba(255,255,255,0.06) 0.7px, transparent 0.7px);
+  background-size: 3px 3px;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.13), transparent);
+  animation: shimmerMove 2.2s infinite;
+}
+
+.fade-up { animation: fadeUp 0.65s cubic-bezier(.22,.61,.36,1) both; }
+.float-soft { animation: floatSoft 6s ease-in-out infinite; }
+.float-slower { animation: floatSlower 9s ease-in-out infinite; }
+.shimmer { position: relative; overflow: hidden; }
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.12) 45%, transparent 70%);
+  animation: shimmerMove 2.8s infinite;
+}
+
+.particle {
+  opacity: 0.6;
+  filter: blur(0.2px);
+  animation-name: drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes drift {
+  0%,100% { transform: translate3d(0,0,0) scale(1); opacity: 0.28; }
+  50% { transform: translate3d(0,-18px,0) scale(1.18); opacity: 0.88; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatSoft {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes floatSlower {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes shimmerMove {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes auroraMove {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(0,-8px,0) scale(1.02); }
+}

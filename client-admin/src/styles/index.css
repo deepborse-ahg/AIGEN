@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f8fafc;
+  background: linear-gradient(160deg, #0b1028 0%, #1b1142 52%, #2a1238 100%);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: linear-gradient(160deg, #0b1028 0%, #1b1142 52%, #2a1238 100%); }
+a { color: inherit; text-decoration: none; }
+#root { min-height: 100vh; }
