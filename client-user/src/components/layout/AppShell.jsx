@@ -4,9 +4,11 @@ import CustomCursor from "./CustomCursor";
 import ParticleField from "../home/ParticleField";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useTheme } from "../../context/ThemeProvider";
 
 function AppShell({ children }) {
   const [spot, setSpot] = useState({ x: 50, y: 20 });
+  const { theme } = useTheme();
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -18,20 +20,25 @@ function AppShell({ children }) {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
+  // Determine actual active theme (resolves 'system' to light/dark)
+  const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
   return (
-    <div className="relative min-h-screen overflow-hidden bg-base text-text-main selection:bg-brand-indigo/30 selection:text-white">
+    <div className="relative min-h-screen overflow-hidden bg-base text-text-main selection:bg-brand-indigo/30 selection:text-white transition-colors duration-500">
       <CustomCursor />
       
       {/* Background Effects */}
-      <div className="pointer-events-none fixed inset-0 z-0 aurora-bg" />
-      <div className="pointer-events-none fixed inset-0 z-0 bg-hero-grid bg-[size:72px_72px] opacity-40" />
-      <div className="pointer-events-none fixed inset-0 z-0 noise-overlay" />
+      <div className={`pointer-events-none fixed inset-0 z-0 aurora-bg transition-opacity duration-700 ${isDark ? 'opacity-100' : 'opacity-0'}`} />
+      <div className={`pointer-events-none fixed inset-0 z-0 light-aurora-bg transition-opacity duration-700 ${isDark ? 'opacity-0' : 'opacity-100'}`} />
+      
+      <div className={`pointer-events-none fixed inset-0 z-0 bg-hero-grid bg-[size:72px_72px] transition-opacity duration-700 ${isDark ? 'opacity-40' : 'opacity-20'}`} />
+      <div className={`pointer-events-none fixed inset-0 z-0 noise-overlay transition-opacity duration-700 ${isDark ? 'opacity-100' : 'opacity-60'}`} />
       
       {/* Mouse Reactive Glow */}
       <motion.div
         className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
         animate={{
-          background: `radial-gradient(600px circle at ${spot.x}% ${spot.y}%, rgba(99,102,241,0.12), transparent 40%)`
+          background: `radial-gradient(600px circle at ${spot.x}% ${spot.y}%, ${isDark ? 'rgba(99,102,241,0.12)' : 'rgba(79,70,229,0.05)'}, transparent 40%)`
         }}
       />
       

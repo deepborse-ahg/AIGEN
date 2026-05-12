@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useRealtime } from "../../../context/technician/RealtimeContext";
+import ThemeToggle from "../../ui/ThemeToggle";
 
 function Topbar({ title, subtitle }) {
   const { liveStatus, counters } = useRealtime();
@@ -18,12 +19,15 @@ function Topbar({ title, subtitle }) {
           <p className="mt-2 max-w-2xl text-sm leading-6 text-text-muted">{subtitle}</p>
         </div>
         
-        <div className="rounded-xl border border-status-success/30 bg-status-success/10 px-4 py-2 text-sm font-semibold text-status-success flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-success opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-status-success"></span>
-          </span>
-          {`Status: ${liveStatus} | Completed: ${counters.completedJobs}`}
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl border border-status-success/30 bg-status-success/10 px-4 py-2 text-sm font-semibold text-status-success flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-success opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-status-success"></span>
+            </span>
+            {`Status: ${liveStatus} | Completed: ${counters.completedJobs}`}
+          </div>
+          <ThemeToggle />
         </div>
       </div>
     </motion.header>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { getStoredAuth, clearStoredAuth } from "../../services/authService";
 import { motion } from "framer-motion";
+import ThemeToggle from "../ui/ThemeToggle";
 
 const navItems = [
   { label: "Features", href: "#!" },
@@ -38,6 +39,7 @@ function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           {getStoredAuth() ? (
             <>
               {getStoredAuth().user.role !== "user" && (

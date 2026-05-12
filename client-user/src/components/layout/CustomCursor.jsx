@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useTheme } from "../../context/ThemeProvider";
 
 export default function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const { theme } = useTheme();
+  const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   useEffect(() => {
     const updateMousePosition = (e) => {
@@ -36,7 +39,7 @@ export default function CustomCursor() {
     <>
       {/* Small dot that follows exactly */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 rounded-full bg-brand-cyan mix-blend-screen"
+        className={`pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 rounded-full transition-colors duration-500 ${isDark ? 'bg-brand-cyan mix-blend-screen' : 'bg-brand-indigo'}`}
         animate={{
           x: mousePosition.x - 4,
           y: mousePosition.y - 4,
@@ -46,12 +49,12 @@ export default function CustomCursor() {
       />
       {/* Outer ring that trails */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9998] h-8 w-8 rounded-full border border-brand-indigo mix-blend-screen"
+        className={`pointer-events-none fixed left-0 top-0 z-[9998] h-8 w-8 rounded-full border transition-colors duration-500 ${isDark ? 'border-brand-indigo mix-blend-screen' : 'border-brand-purple'}`}
         animate={{
           x: mousePosition.x - 16,
           y: mousePosition.y - 16,
           scale: isHovering ? 1.5 : 1,
-          backgroundColor: isHovering ? "rgba(99, 102, 241, 0.1)" : "rgba(0,0,0,0)",
+          backgroundColor: isHovering ? (isDark ? "rgba(99, 102, 241, 0.15)" : "rgba(124, 58, 237, 0.1)") : "rgba(0,0,0,0)",
         }}
         transition={{ type: "spring", stiffness: 250, damping: 20, mass: 0.5 }}
       />

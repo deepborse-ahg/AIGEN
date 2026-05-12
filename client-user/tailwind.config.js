@@ -1,27 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        base: "#050816",
-        panel: "#0B1120",
-        surface: "#111827",
-        stroke: "rgba(148, 163, 184, 0.15)",
+        base: "rgb(var(--color-base) / <alpha-value>)",
+        panel: "rgb(var(--color-panel) / <alpha-value>)",
+        surface: "rgb(var(--color-surface) / <alpha-value>)",
+        stroke: "var(--color-stroke)",
         brand: {
-          indigo: "#6366F1",
-          purple: "#8B5CF6",
-          cyan: "#06B6D4"
+          indigo: "rgb(var(--color-brand-indigo) / <alpha-value>)",
+          purple: "rgb(var(--color-brand-purple) / <alpha-value>)",
+          cyan: "rgb(var(--color-brand-cyan) / <alpha-value>)"
         },
         accent: {
-          teal: "#00F5D4",
-          sky: "#38BDF8",
-          lavender: "#A78BFA"
+          teal: "rgb(var(--color-accent-teal) / <alpha-value>)",
+          sky: "rgb(var(--color-accent-sky) / <alpha-value>)",
+          lavender: "rgb(var(--color-accent-lavender) / <alpha-value>)"
         },
         text: {
-          main: "#FFFFFF",
-          muted: "#CBD5E1",
-          subtle: "#94A3B8"
+          main: "rgb(var(--color-text-main) / <alpha-value>)",
+          muted: "rgb(var(--color-text-muted) / <alpha-value>)",
+          subtle: "rgb(var(--color-text-subtle) / <alpha-value>)"
         },
         status: {
           success: "#10B981",
@@ -33,13 +34,12 @@ export default {
         display: ["Space Grotesk", "sans-serif"]
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(99, 102, 241, 0.15), 0 24px 72px rgba(99, 102, 241, 0.25)",
-        soft: "0 20px 64px rgba(5, 8, 22, 0.5)",
-        premium: "0 10px 40px -10px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05)"
+        glow: "var(--shadow-glow)",
+        soft: "var(--shadow-soft)",
+        premium: "var(--shadow-premium)"
       },
       backgroundImage: {
-        "hero-grid":
-          "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)"
+        "hero-grid": "var(--bg-hero-grid)"
       },
       animation: {
         "spin-slow": "spin 8s linear infinite",
