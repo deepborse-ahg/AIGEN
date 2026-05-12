@@ -16,22 +16,19 @@ const carouselSlides = [
     id: 1,
     title: "Verified Professionals",
     description: "Technicians are approved through admin verification before listing.",
-    image:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=80"
+    image: "/images/verified_tech.png"
   },
   {
     id: 2,
     title: "Live Booking Timeline",
     description: "Follow status updates from request to completion in realtime.",
-    image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80"
+    image: "/images/live_timeline.png"
   },
   {
     id: 3,
     title: "Smarter Service Matching",
     description: "AI recommends relevant categories and best-fit nearby experts.",
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80"
+    image: "/images/ai_matching.png"
   }
 ];
 
@@ -57,11 +54,10 @@ function HeroSection() {
               AI-powered Home Services
             </span>
             <h1 className="font-display text-4xl font-bold leading-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
-              A smarter way to book home services.
+              Connect with the exact technician you need.
             </h1>
-            <p className="max-w-xl text-base leading-8 text-slate-200 sm:text-lg">
-              GEN-SERV helps you diagnose issues, find verified technicians, and manage the full
-              booking lifecycle with live updates.
+            <p className="max-w-xl text-base leading-8 text-gray-700 dark:text-slate-200 sm:text-lg">
+              Our primary goal is to provide you with the right verified professional for any service. GEN-SERV matches your problem with the perfect technician instantly.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
@@ -102,7 +98,7 @@ function HeroSection() {
                 <h2 className="mt-1 text-2xl font-semibold text-gray-900 dark:text-white">
                   {carouselSlides[activeSlide].title}
                 </h2>
-                <p className="mt-1 text-sm text-slate-200">
+                <p className="mt-1 text-sm text-gray-200 dark:text-slate-200">
                   {carouselSlides[activeSlide].description}
                 </p>
               </div>

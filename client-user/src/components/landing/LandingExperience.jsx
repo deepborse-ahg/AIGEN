@@ -123,12 +123,12 @@ export default function LandingExperience() {
           </div>
           
           <h1 className="mt-8 mx-auto max-w-5xl font-display text-5xl font-extrabold tracking-tighter text-gray-900 dark:text-white sm:text-7xl lg:text-8xl leading-[1.1]">
-            Operating system for <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-brand-indigo to-brand-purple animate-gradient-shift">modern services.</span>
+            Find the perfect <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-brand-indigo to-brand-purple animate-gradient-shift">technician instantly.</span>
           </h1>
           
           <p className="mt-8 mx-auto max-w-2xl text-lg text-text-muted sm:text-xl leading-relaxed">
-            Deliver Apple-smooth customer experiences with real-time booking, intelligent AI dispatch, and high-trust execution.
+            Our goal is to provide the exact technician you need for any service. Experience intelligent AI dispatch, live tracking, and trusted professionals at your fingertips.
           </p>
           
           <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
