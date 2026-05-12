@@ -24,7 +24,7 @@ function AppShell({ children }) {
   const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-base text-text-main selection:bg-brand-indigo/30 selection:text-white transition-colors duration-500">
+    <div className="relative min-h-screen overflow-hidden bg-base text-text-main selection:bg-brand-indigo/30 selection:text-gray-900 dark:text-white transition-colors duration-500">
       <CustomCursor />
       
       {/* Background Effects */}

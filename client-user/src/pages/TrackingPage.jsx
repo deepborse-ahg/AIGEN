@@ -13,7 +13,7 @@ import { submitReview } from "../services/reviewService";
 const ShellComponent =
   typeof AppShell === "function"
     ? AppShell
-    : ({ children }) => <div className="min-h-screen bg-base text-white">{children}</div>;
+    : ({ children }) => <div className="min-h-screen bg-base text-gray-900 dark:text-white">{children}</div>;
 const LinkComponent =
   typeof Link === "function"
     ? Link
@@ -31,7 +31,7 @@ const TimelineComponent =
       {timeline.map((item, index) => (
         <div
           key={`${item.status}-${index}`}
-          className="rounded-xl border border-white/10 bg-white/5 p-4 text-white"
+          className="rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 p-4 text-gray-900 dark:text-white"
         >
           <p className="text-sm font-semibold capitalize">{item.status?.replaceAll("_", " ")}</p>
           <p className="mt-2 text-sm text-text-subtle">{item.description}</p>
@@ -132,7 +132,7 @@ function TrackingPage() {
             </motion.div>
           ) : errorMessage ? (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-status-error/20 bg-status-error/10 p-8 text-center">
-              <h1 className="font-display text-3xl font-bold text-white tracking-tight">Tracking unavailable</h1>
+              <h1 className="font-display text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Tracking unavailable</h1>
               <p className="mt-4 text-status-error">{errorMessage}</p>
             </motion.div>
           ) : (
@@ -142,33 +142,33 @@ function TrackingPage() {
                   <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
                      <div className="w-32 h-32 rounded-full bg-brand-indigo blur-3xl"></div>
                   </div>
-                  <div className="glass-card p-6 border-white/[0.05] bg-surface/40 relative z-10">
+                  <div className="glass-card p-6 border-black/5 dark:border-white/[0.05] bg-surface/40 relative z-10">
                     <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">
                       Tracking Overview
                     </p>
-                    <h1 className="mt-4 font-display text-4xl font-bold text-white tracking-tight">
+                    <h1 className="mt-4 font-display text-4xl font-bold text-gray-900 dark:text-white tracking-tight">
                       {booking.technicianName}
                     </h1>
                     <p className="mt-2 text-sm text-text-subtle">{booking.technicianSpecialty}</p>
 
                     <div className="mt-6 space-y-4">
-                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-sm text-text-subtle">Current status</p>
                         <p className="mt-2 text-xl font-semibold capitalize text-brand-cyan">
                           {booking.status.replaceAll("_", " ")}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-sm text-text-subtle">Scheduled visit</p>
-                        <p className="mt-2 text-xl font-semibold text-white">{booking.scheduledFor}</p>
+                        <p className="mt-2 text-xl font-semibold text-gray-900 dark:text-white">{booking.scheduledFor}</p>
                       </div>
-                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-sm text-text-subtle">Problem</p>
-                        <p className="mt-2 text-base leading-relaxed text-white">{booking.problem}</p>
+                        <p className="mt-2 text-base leading-relaxed text-gray-900 dark:text-white">{booking.problem}</p>
                       </div>
-                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-sm text-text-subtle">Service address</p>
-                        <p className="mt-2 text-base leading-relaxed text-white">{booking.address}</p>
+                        <p className="mt-2 text-base leading-relaxed text-gray-900 dark:text-white">{booking.address}</p>
                       </div>
                     </div>
                   </div>
@@ -179,9 +179,9 @@ function TrackingPage() {
                 <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
                    <div className="w-32 h-32 rounded-full bg-brand-cyan blur-3xl"></div>
                 </div>
-                <div className="glass-card p-6 border-white/[0.05] bg-surface/40 relative z-10">
+                <div className="glass-card p-6 border-black/5 dark:border-white/[0.05] bg-surface/40 relative z-10">
                   <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">Timeline</p>
-                  <h2 className="mt-4 font-display text-2xl font-bold text-white tracking-tight">Job progress</h2>
+                  <h2 className="mt-4 font-display text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Job progress</h2>
                   <p className="mt-3 text-sm leading-relaxed text-text-muted">
                     Follow the booking from request creation through completion. The highlighted
                     step reflects the most recent update.
@@ -191,8 +191,8 @@ function TrackingPage() {
                     <TimelineComponent timeline={booking.timeline} currentStatus={booking.status} />
                   </div>
                   {booking.status === "completed" && !reviewSubmitted ? (
-                    <div className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-sm font-semibold text-white">Rate your technician</p>
+                    <div className="mt-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 p-4">
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white">Rate your technician</p>
                       <div className="mt-3 flex gap-2">
                         {[1, 2, 3, 4, 5].map((value) => (
                           <button
@@ -200,7 +200,7 @@ function TrackingPage() {
                             type="button"
                             onClick={() => setReviewRating(value)}
                             className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
-                              reviewRating === value ? "bg-brand-indigo/30 text-brand-cyan border border-brand-indigo/30" : "bg-white/5 text-text-subtle hover:bg-white/10 border border-transparent"
+                              reviewRating === value ? "bg-brand-indigo/30 text-brand-cyan border border-brand-indigo/30" : "bg-black/5 dark:bg-white/5 text-text-subtle hover:bg-black/10 dark:bg-white/10 border border-transparent"
                             }`}
                           >
                             {value}

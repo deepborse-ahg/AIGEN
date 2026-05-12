@@ -137,8 +137,8 @@ function ActiveJobsPage() {
       subtitle="Manage work already in progress, keep customers updated, and move jobs through the final service states."
     >
       {isLoading ? (
-        <div className="rounded-[28px] border border-white/10 bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-          <p className="text-white">Loading active jobs...</p>
+        <div className="rounded-[28px] border border-black/10 dark:border-white/10 bg-black/10 dark:bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
+          <p className="text-gray-900 dark:text-white">Loading active jobs...</p>
         </div>
       ) : (
         <div className="grid gap-6 xl:grid-cols-[1fr_0.9fr]">

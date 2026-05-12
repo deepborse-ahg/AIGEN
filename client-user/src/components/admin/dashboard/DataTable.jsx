@@ -8,9 +8,9 @@ function DataTable({ columns, rows, actions }) {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="glass-panel overflow-hidden"
     >
-      <div className="overflow-x-auto rounded-xl border border-white/[0.05] bg-surface/40">
+      <div className="overflow-x-auto rounded-xl border border-black/5 dark:border-white/[0.05] bg-surface/40">
         <table className="min-w-full">
-          <thead className="border-b border-white/10 bg-brand-indigo/5">
+          <thead className="border-b border-black/10 dark:border-white/10 bg-brand-indigo/5">
             <tr>
               {columns.map((column) => (
                 <th key={column.key} className="px-5 py-4 text-left text-xs uppercase tracking-[0.2em] font-medium text-text-subtle">
@@ -27,7 +27,7 @@ function DataTable({ columns, rows, actions }) {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: i * 0.05 }}
                 key={row.id} 
-                className="border-b border-white/[0.05] transition-colors hover:bg-white/5 last:border-b-0"
+                className="border-b border-black/5 dark:border-white/[0.05] transition-colors hover:bg-black/5 dark:bg-white/5 last:border-b-0"
               >
                 {columns.map((column) => (
                   <td key={column.key} className="px-5 py-4 text-sm font-medium text-text-muted">

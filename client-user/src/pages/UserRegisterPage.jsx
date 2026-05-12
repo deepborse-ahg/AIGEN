@@ -55,16 +55,16 @@ function UserRegisterPage() {
           <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
              <div className="w-48 h-48 rounded-full bg-brand-cyan blur-3xl"></div>
           </div>
-          <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-10 z-10">
-            <div className="flex items-center justify-between gap-4 border-b border-white/5 pb-6">
+          <div className="relative glass-card border-black/5 dark:border-white/[0.05] bg-surface/40 p-6 sm:p-10 z-10">
+            <div className="flex items-center justify-between gap-4 border-b border-black/5 dark:border-white/5 pb-6">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">User Signup</p>
-                <h1 className="mt-3 font-display text-3xl font-bold text-white tracking-tight">Create your account</h1>
+                <h1 className="mt-3 font-display text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Create your account</h1>
               </div>
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="glass-button px-5 py-2 text-sm font-semibold text-text-main hover:bg-white/10"
+                className="glass-button px-5 py-2 text-sm font-semibold text-text-main hover:bg-black/10 dark:bg-white/10"
               >
                 Back
               </button>
@@ -137,7 +137,7 @@ function UserRegisterPage() {
                 </div>
               ) : null}
 
-              <div className="pt-4 border-t border-white/5 space-y-6">
+              <div className="pt-4 border-t border-black/5 dark:border-white/5 space-y-6">
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -148,7 +148,7 @@ function UserRegisterPage() {
 
                 <p className="text-sm text-text-muted text-center">
                   Already have an account?{" "}
-                  <Link to="/login" className="font-semibold text-brand-cyan hover:text-white transition-colors">Login</Link>
+                  <Link to="/login" className="font-semibold text-brand-cyan hover:text-gray-900 dark:text-white transition-colors">Login</Link>
                 </p>
               </div>
             </form>

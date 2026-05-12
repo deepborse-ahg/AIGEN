@@ -12,11 +12,11 @@ function TechnicianProfileCard({ technician, problemText, reviews = [] }) {
          <div className="w-64 h-64 rounded-full bg-brand-cyan blur-3xl"></div>
       </div>
 
-      <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-8 z-10">
+      <div className="relative glass-card border-black/5 dark:border-white/[0.05] bg-surface/40 p-6 sm:p-8 z-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-4">
             <div
-              className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${technician.accent} text-xl font-bold text-white shadow-glow`}
+              className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${technician.accent} text-xl font-bold text-gray-900 dark:text-white shadow-glow`}
             >
               {technician.initials}
             </div>
@@ -25,7 +25,7 @@ function TechnicianProfileCard({ technician, problemText, reviews = [] }) {
               <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">
                 Technician Profile
               </p>
-              <h1 className="mt-2 font-display text-4xl font-bold text-white sm:text-5xl tracking-tight">
+              <h1 className="mt-2 font-display text-4xl font-bold text-gray-900 dark:text-white sm:text-5xl tracking-tight">
                 {technician.name}
               </h1>
               <p className="mt-2 max-w-2xl text-base leading-relaxed text-text-muted">
@@ -38,41 +38,41 @@ function TechnicianProfileCard({ technician, problemText, reviews = [] }) {
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-status-success">
               Availability
             </p>
-            <p className="mt-1 text-sm font-semibold text-white">{technician.availability}</p>
+            <p className="mt-1 text-sm font-semibold text-gray-900 dark:text-white">{technician.availability}</p>
             <p className="text-xs text-status-success/80 mt-0.5">{technician.liveStatus}</p>
           </div>
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]">
+          <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Rating</p>
-            <p className="mt-2 text-2xl font-semibold text-white">{technician.rating}</p>
+            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{technician.rating}</p>
           </div>
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]">
+          <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Experience</p>
-            <p className="mt-2 text-2xl font-semibold text-white">{technician.experience}</p>
+            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{technician.experience}</p>
           </div>
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]">
+          <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Distance</p>
-            <p className="mt-2 text-2xl font-semibold text-white">{technician.distance}</p>
+            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{technician.distance}</p>
           </div>
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]">
+          <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Price</p>
-            <p className="mt-2 text-2xl font-semibold text-white">{technician.priceRange}</p>
+            <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">{technician.priceRange}</p>
             <p className="mt-1 text-sm text-text-muted">{technician.basePrice}</p>
           </div>
         </div>
 
         <div className="mt-8 grid gap-4 xl:grid-cols-[1.3fr_0.7fr]">
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 transition hover:bg-white/[0.04]">
+          <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-6 transition hover:bg-white/[0.04]">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">About</p>
             <p className="mt-3 text-sm leading-relaxed text-text-muted">{technician.description}</p>
           </div>
 
           <div className="grid gap-4">
-            <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-6 transition hover:bg-white/[0.04]">
+            <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-6 transition hover:bg-white/[0.04]">
               <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Performance</p>
-              <p className="mt-3 text-lg font-semibold text-white">{technician.completedJobs}</p>
+              <p className="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{technician.completedJobs}</p>
               <p className="mt-1 text-sm text-text-muted">{technician.responseTime}</p>
               <p className="mt-1 text-sm text-text-muted">{technician.matchScore} AI match</p>
             </div>
@@ -86,13 +86,13 @@ function TechnicianProfileCard({ technician, problemText, reviews = [] }) {
             </Link>
           </div>
         </div>
-        <div className="mt-6 rounded-2xl border border-white/5 bg-white/[0.02] p-6 transition hover:bg-white/[0.04]">
+        <div className="mt-6 rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-6 transition hover:bg-white/[0.04]">
           <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle mb-4">Recent Reviews</p>
           <div className="space-y-3">
             {reviews.length ? (
               reviews.slice(0, 4).map((review) => (
-                <div key={review.id} className="rounded-xl border border-white/5 bg-white/[0.01] p-4 hover:bg-white/[0.02] transition">
-                  <p className="text-sm font-medium text-white">{`Rating: ${review.rating}/5`}</p>
+                <div key={review.id} className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.01] p-4 hover:bg-white/[0.02] transition">
+                  <p className="text-sm font-medium text-gray-900 dark:text-white">{`Rating: ${review.rating}/5`}</p>
                   <p className="mt-1 text-sm text-text-muted">{review.comment || "No written comment."}</p>
                 </div>
               ))

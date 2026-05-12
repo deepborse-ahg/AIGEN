@@ -17,13 +17,13 @@ function Sidebar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="glass-panel p-4 sticky top-4 h-[calc(100vh-32px)] flex flex-col"
     >
-      <div className="rounded-xl border border-black/5 dark:border-white/[0.05] bg-surface/80 dark:bg-surface/50 p-4 shadow-inner">
+      <div className="rounded-xl border border-black/5 dark:border-black/5 dark:border-white/[0.05] bg-surface/80 dark:bg-surface/80 dark:bg-surface/50 p-4 shadow-inner">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-premium border border-white/10 shadow-glow">
-            <span className="font-display text-lg font-bold text-text-main dark:text-white">G</span>
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-premium border border-black/10 dark:border-white/10 shadow-glow">
+            <span className="font-display text-lg font-bold text-text-main dark:text-gray-900 dark:text-white">G</span>
           </div>
           <div>
-            <p className="font-display text-base font-bold text-text-main dark:text-white">GEN-SERV</p>
+            <p className="font-display text-base font-bold text-text-main dark:text-gray-900 dark:text-white">GEN-SERV</p>
             <p className="text-[10px] uppercase tracking-widest text-brand-cyan">Admin Console</p>
           </div>
         </div>
@@ -36,8 +36,8 @@ function Sidebar() {
               className={({ isActive }) =>
                 `relative block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ${
                   isActive
-                    ? "bg-brand-indigo/10 text-brand-indigo dark:text-white shadow-[inset_0_1px_0_rgba(0,0,0,0.05)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] border border-brand-indigo/30"
-                    : "text-text-muted hover:bg-black/5 dark:hover:bg-white/5 hover:text-text-main dark:hover:text-white border border-transparent"
+                    ? "bg-brand-indigo/10 text-brand-indigo dark:text-gray-900 dark:text-white shadow-[inset_0_1px_0_rgba(0,0,0,0.05)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] border border-brand-indigo/30"
+                    : "text-text-muted hover:bg-black/5 dark:hover:bg-black/5 dark:bg-white/5 hover:text-text-main dark:hover:text-gray-900 dark:text-white border border-transparent"
                 }`
               }
             >

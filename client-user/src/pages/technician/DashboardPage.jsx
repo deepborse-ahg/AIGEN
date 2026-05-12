@@ -55,9 +55,9 @@ function DashboardPage() {
               <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
                  <div className="w-32 h-32 rounded-full bg-brand-cyan blur-3xl"></div>
               </div>
-              <div className="glass-card p-6 border-white/[0.05] bg-brand-indigo/5 relative z-10">
+              <div className="glass-card p-6 border-black/5 dark:border-white/[0.05] bg-brand-indigo/5 relative z-10">
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-brand-cyan">Performance snapshot</p>
-                <h2 className="mt-4 font-display text-3xl font-bold text-white tracking-tight">{data.summary.technicianName}</h2>
+                <h2 className="mt-4 font-display text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{data.summary.technicianName}</h2>
                 <p className="mt-4 text-base leading-relaxed text-text-muted">
                   Your dashboard prioritizes response speed, schedule health, and revenue visibility so you can move from incoming request to completed job without friction.
                 </p>

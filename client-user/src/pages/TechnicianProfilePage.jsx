@@ -66,7 +66,7 @@ function TechnicianProfilePage() {
             </motion.div>
           ) : errorMessage ? (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-status-error/20 bg-status-error/10 p-8 text-center">
-              <h1 className="font-display text-3xl font-bold text-white tracking-tight">Technician unavailable</h1>
+              <h1 className="font-display text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Technician unavailable</h1>
               <p className="mt-4 text-status-error">{errorMessage}</p>
             </motion.div>
           ) : (

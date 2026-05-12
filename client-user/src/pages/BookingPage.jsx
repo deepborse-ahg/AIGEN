@@ -136,25 +136,25 @@ function BookingPage() {
                   <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
                      <div className="w-32 h-32 rounded-full bg-brand-indigo blur-3xl"></div>
                   </div>
-                  <div className="glass-card p-6 border-white/[0.05] bg-surface/40 relative z-10">
+                  <div className="glass-card p-6 border-black/5 dark:border-white/[0.05] bg-surface/40 relative z-10">
                     <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">
                       Booking Summary
                     </p>
-                    <h2 className="mt-4 font-display text-2xl font-bold text-white tracking-tight">{technician.name}</h2>
+                    <h2 className="mt-4 font-display text-2xl font-bold text-gray-900 dark:text-white tracking-tight">{technician.name}</h2>
                     <p className="mt-2 text-sm text-text-subtle">{technician.specialty}</p>
 
                     <div className="mt-6 space-y-4">
-                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-sm text-text-subtle">Rating</p>
-                        <p className="mt-2 text-lg font-bold text-white tracking-tight">{technician.rating}</p>
+                        <p className="mt-2 text-lg font-bold text-gray-900 dark:text-white tracking-tight">{technician.rating}</p>
                       </div>
-                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-sm text-text-subtle">Distance</p>
-                        <p className="mt-2 text-lg font-bold text-white tracking-tight">{technician.distance}</p>
+                        <p className="mt-2 text-lg font-bold text-gray-900 dark:text-white tracking-tight">{technician.distance}</p>
                       </div>
-                      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+                      <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-sm text-text-subtle">Expected price</p>
-                        <p className="mt-2 text-lg font-bold text-white tracking-tight">{technician.priceRange}</p>
+                        <p className="mt-2 text-lg font-bold text-gray-900 dark:text-white tracking-tight">{technician.priceRange}</p>
                       </div>
                     </div>
                   </div>
@@ -176,7 +176,7 @@ function BookingPage() {
                       <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-status-success">
                         Booking confirmed
                       </p>
-                      <p className="mt-4 text-base leading-relaxed text-white">
+                      <p className="mt-4 text-base leading-relaxed text-gray-900 dark:text-white">
                         Your booking request has been prepared for <span className="font-semibold text-brand-cyan">{technician.name}</span>. In the
                         next steps, you can track status updates or open the negotiation chat.
                       </p>

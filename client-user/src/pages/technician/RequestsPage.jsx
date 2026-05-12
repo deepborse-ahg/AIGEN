@@ -56,16 +56,16 @@ function RequestsPage() {
     >
       <div className="space-y-5">
         {isLoading ? (
-          <div className="rounded-[28px] border border-white/10 bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-            <p className="text-white">Loading incoming requests...</p>
+          <div className="rounded-[28px] border border-black/10 dark:border-white/10 bg-black/10 dark:bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
+            <p className="text-gray-900 dark:text-white">Loading incoming requests...</p>
           </div>
         ) : null}
         {requests.map((request) => (
           <RequestCard key={request.id} request={request} onDecision={handleDecision} />
         ))}
         {!isLoading && !requests.length ? (
-          <div className="rounded-[28px] border border-white/10 bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
-            <p className="text-white">No pending requests right now.</p>
+          <div className="rounded-[28px] border border-black/10 dark:border-white/10 bg-black/10 dark:bg-white/10 p-8 text-center shadow-soft backdrop-blur-2xl">
+            <p className="text-gray-900 dark:text-white">No pending requests right now.</p>
           </div>
         ) : null}
         {errorMessage ? (

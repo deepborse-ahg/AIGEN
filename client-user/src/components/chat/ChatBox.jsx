@@ -13,8 +13,8 @@ function ChatMessage({ message }) {
       <div
         className={`max-w-[85%] rounded-2xl px-5 py-3 ${
           isUser
-            ? "bg-brand-indigo/30 border border-brand-indigo/40 text-white shadow-[0_0_15px_rgba(99,102,241,0.15)]"
-            : "border border-white/5 bg-surface/40 text-text-main backdrop-blur-md"
+            ? "bg-brand-indigo/30 border border-brand-indigo/40 text-gray-900 dark:text-white shadow-[0_0_15px_rgba(99,102,241,0.15)]"
+            : "border border-black/5 dark:border-white/5 bg-surface/40 text-text-main backdrop-blur-md"
         }`}
       >
         <p className="text-sm leading-relaxed">{message.text}</p>
@@ -55,11 +55,11 @@ function ChatBox({ messages, onSend, isSending }) {
       <div className="absolute top-0 left-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
          <div className="w-32 h-32 rounded-full bg-brand-cyan blur-3xl"></div>
       </div>
-      <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 z-10 flex flex-col h-[600px]">
-        <div className="mb-6 flex items-center justify-between pb-4 border-b border-white/5">
+      <div className="relative glass-card border-black/5 dark:border-white/[0.05] bg-surface/40 p-6 z-10 flex flex-col h-[600px]">
+        <div className="mb-6 flex items-center justify-between pb-4 border-b border-black/5 dark:border-white/5">
           <div>
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">Live Chat</p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-white tracking-tight">Booking conversation</h2>
+            <h2 className="mt-2 font-display text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Booking conversation</h2>
           </div>
           <span className="flex items-center gap-2 rounded-full border border-status-success/30 bg-status-success/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-status-success shadow-[0_0_10px_rgba(16,185,129,0.1)]">
             <span className="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
@@ -76,7 +76,7 @@ function ChatBox({ messages, onSend, isSending }) {
           ))}
         </div>
 
-        <form className="mt-6 flex flex-col gap-3 sm:flex-row pt-4 border-t border-white/5" onSubmit={handleSubmit}>
+        <form className="mt-6 flex flex-col gap-3 sm:flex-row pt-4 border-t border-black/5 dark:border-white/5" onSubmit={handleSubmit}>
           <input
             value={draft}
             onChange={(event) => setDraft(event.target.value)}

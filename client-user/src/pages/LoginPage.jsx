@@ -177,9 +177,9 @@ function LoginPage() {
             <div className="absolute top-0 left-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
                <div className="w-48 h-48 rounded-full bg-brand-cyan blur-3xl"></div>
             </div>
-            <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-8 h-full z-10">
+            <div className="relative glass-card border-black/5 dark:border-white/[0.05] bg-surface/40 p-6 sm:p-8 h-full z-10">
               <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">Role Login</p>
-              <h1 className="mt-4 font-display text-4xl font-bold text-white sm:text-5xl tracking-tight">
+              <h1 className="mt-4 font-display text-4xl font-bold text-gray-900 dark:text-white sm:text-5xl tracking-tight">
                 One secure entry point for the whole platform.
               </h1>
               <p className="mt-4 text-base leading-relaxed text-text-muted">
@@ -191,9 +191,9 @@ function LoginPage() {
                 {roleCards.map((card) => (
                   <div
                     key={card.role}
-                    className="rounded-2xl border border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]"
+                    className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-5 transition hover:bg-white/[0.04]"
                   >
-                    <p className="text-sm font-semibold text-white tracking-tight">{card.role}</p>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white tracking-tight">{card.role}</p>
                     <p className="mt-2 text-sm leading-relaxed text-text-subtle">{card.description}</p>
                   </div>
                 ))}
@@ -209,13 +209,13 @@ function LoginPage() {
             <div className="absolute bottom-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
                <div className="w-48 h-48 rounded-full bg-brand-indigo blur-3xl"></div>
             </div>
-            <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-8 h-full z-10">
-              <div className="flex items-center justify-between gap-4 border-b border-white/5 pb-6">
+            <div className="relative glass-card border-black/5 dark:border-white/[0.05] bg-surface/40 p-6 sm:p-8 h-full z-10">
+              <div className="flex items-center justify-between gap-4 border-b border-black/5 dark:border-white/5 pb-6">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-indigo">
                     Authentication
                   </p>
-                  <h2 className="mt-3 text-3xl font-display font-bold text-white tracking-tight">Login</h2>
+                  <h2 className="mt-3 text-3xl font-display font-bold text-gray-900 dark:text-white tracking-tight">Login</h2>
                 </div>
                 <Link
                   to="/"
@@ -226,20 +226,20 @@ function LoginPage() {
               </div>
 
               <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-                <div className="rounded-xl border border-white/5 bg-white/[0.02] px-5 py-4 text-sm text-text-muted">
+                <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] px-5 py-4 text-sm text-text-muted">
                   New user?{" "}
-                  <Link to="/register" className="font-semibold text-brand-cyan hover:text-white transition-colors">
+                  <Link to="/register" className="font-semibold text-brand-cyan hover:text-gray-900 dark:text-white transition-colors">
                     Sign up here
                   </Link>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-white/[0.02] px-5 py-4 text-sm text-text-muted">
+                <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] px-5 py-4 text-sm text-text-muted">
                   New technician?{" "}
-                  <Link to="/technician/register" className="font-semibold text-brand-indigo hover:text-white transition-colors">
+                  <Link to="/technician/register" className="font-semibold text-brand-indigo hover:text-gray-900 dark:text-white transition-colors">
                     Register here
                   </Link>
                 </div>
                 {redirectTo ? (
-                  <div className="rounded-xl border border-brand-indigo/30 bg-brand-indigo/10 px-5 py-4 text-sm text-white shadow-[0_0_15px_rgba(99,102,241,0.1)]">
+                  <div className="rounded-xl border border-brand-indigo/30 bg-brand-indigo/10 px-5 py-4 text-sm text-gray-900 dark:text-white shadow-[0_0_15px_rgba(99,102,241,0.1)]">
                     Login with a user account to continue your booking flow.
                   </div>
                 ) : null}
@@ -293,7 +293,7 @@ function LoginPage() {
                 </button>
 
                 {googleClientId ? (
-                  <div className="space-y-4 pt-4 border-t border-white/5">
+                  <div className="space-y-4 pt-4 border-t border-black/5 dark:border-white/5">
                     <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle text-center">Or continue with</p>
                     <div className="flex min-h-[44px] items-center justify-center">
                       {isGoogleSubmitting ? (

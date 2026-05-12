@@ -8,12 +8,12 @@ function ChatBubble({ message }) {
       <div
         className={`max-w-[85%] rounded-2xl px-4 py-3 ${
           isTechnician
-            ? "bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 text-white"
+            ? "bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 text-gray-900 dark:text-white"
             : "border border-slate-200 bg-slate-50 text-slate-800"
         }`}
       >
         <p className="text-sm leading-7">{message.text}</p>
-        <p className={`mt-2 text-[11px] uppercase tracking-[0.14em] ${isTechnician ? "text-white/80" : "text-slate-500"}`}>
+        <p className={`mt-2 text-[11px] uppercase tracking-[0.14em] ${isTechnician ? "text-gray-900 dark:text-white/80" : "text-slate-500"}`}>
           {new Date(message.timestamp).toLocaleTimeString([], {
             hour: "2-digit",
             minute: "2-digit"
@@ -75,7 +75,7 @@ function ChatBox({ bookingId, customerName, messages, onSend, isSending }) {
           <button
             type="submit"
             disabled={!bookingId || isSending}
-            className="rounded-full bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-soft disabled:cursor-not-allowed disabled:opacity-70"
+            className="rounded-full bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 px-5 py-3 text-sm font-semibold text-gray-900 dark:text-white shadow-soft disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSending ? "Sending..." : "Send"}
           </button>

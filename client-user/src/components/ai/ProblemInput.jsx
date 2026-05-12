@@ -4,12 +4,12 @@ function ProblemInput({ value, onChange, onSubmit, isLoading }) {
       <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
          <div className="w-32 h-32 rounded-full bg-brand-cyan blur-3xl"></div>
       </div>
-      <div className="glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-8 relative z-10">
+      <div className="glass-card border-black/5 dark:border-white/[0.05] bg-surface/40 p-6 sm:p-8 relative z-10">
         <div className="inline-flex items-center gap-2 rounded-full border border-brand-indigo/30 bg-brand-indigo/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-cyan shadow-[0_0_15px_rgba(99,102,241,0.1)]">
           AI Problem Intake
         </div>
 
-        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+        <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
           Tell GEN-SERV what needs fixing.
         </h1>
 
@@ -32,7 +32,7 @@ function ProblemInput({ value, onChange, onSubmit, isLoading }) {
           />
         </div>
 
-        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between pt-4 border-t border-white/5">
+        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between pt-4 border-t border-black/5 dark:border-white/5">
           <p className="max-w-xl text-sm leading-relaxed text-text-subtle">
             Tip: include symptoms, location in the home, urgency, and anything already
             tried for more accurate suggestions.

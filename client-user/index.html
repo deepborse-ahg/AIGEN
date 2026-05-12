@@ -19,6 +19,22 @@
     <title>GEN-SERV</title>
   </head>
   <body>
+    <script>
+      (function() {
+        try {
+          var localTheme = localStorage.getItem('theme');
+          var themeToApply = localTheme || 'dark';
+          if (themeToApply === 'system') {
+            themeToApply = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          if (themeToApply === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -12,10 +12,10 @@ function Topbar({ title, subtitle }) {
       transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
       className="glass-panel p-4 sticky top-4 z-40"
     >
-      <div className="rounded-xl border border-black/5 dark:border-white/[0.05] bg-surface/80 dark:bg-surface/50 p-5 shadow-inner flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-xl border border-black/5 dark:border-black/5 dark:border-white/[0.05] bg-surface/80 dark:bg-surface/80 dark:bg-surface/50 p-5 shadow-inner flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-cyan">Technician Hub</p>
-          <h1 className="mt-2 font-display text-3xl font-bold text-text-main dark:text-white">{title}</h1>
+          <h1 className="mt-2 font-display text-3xl font-bold text-text-main dark:text-gray-900 dark:text-white">{title}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-text-muted">{subtitle}</p>
         </div>
         

@@ -56,7 +56,7 @@ function HeroSection() {
             <span className="inline-flex rounded-full border border-fuchsia-300/35 bg-fuchsia-400/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-fuchsia-100">
               AI-powered Home Services
             </span>
-            <h1 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-4xl font-bold leading-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
               A smarter way to book home services.
             </h1>
             <p className="max-w-xl text-base leading-8 text-slate-200 sm:text-lg">
@@ -66,13 +66,13 @@ function HeroSection() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/ai"
-                className="rounded-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 px-6 py-3 text-center text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5"
+                className="rounded-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 px-6 py-3 text-center text-sm font-semibold text-gray-900 dark:text-white shadow-soft transition hover:-translate-y-0.5"
               >
                 Start AI Diagnosis
               </Link>
               <Link
                 to="/login"
-                className="rounded-full border border-white/30 bg-white/10 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/20"
+                className="rounded-full border border-white/30 bg-black/10 dark:bg-white/10 px-6 py-3 text-center text-sm font-semibold text-gray-900 dark:text-white transition hover:bg-white/20"
               >
                 Sign In
               </Link>
@@ -81,7 +81,7 @@ function HeroSection() {
               {categories.map((category) => (
                 <span
                   key={category}
-                  className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-slate-100"
+                  className="rounded-full border border-white/25 bg-black/10 dark:bg-white/10 px-3 py-1.5 text-xs font-semibold text-slate-100"
                 >
                   {category}
                 </span>
@@ -89,8 +89,8 @@ function HeroSection() {
             </div>
           </div>
 
-          <div className="float-slower rounded-2xl border border-white/20 bg-white/10 p-4 shadow-soft backdrop-blur-md">
-            <div className="relative overflow-hidden rounded-xl border border-white/20">
+          <div className="float-slower rounded-2xl border border-black/20 dark:border-white/20 bg-black/10 dark:bg-white/10 p-4 shadow-soft backdrop-blur-md">
+            <div className="relative overflow-hidden rounded-xl border border-black/20 dark:border-white/20">
               <img
                 src={carouselSlides[activeSlide].image}
                 alt={carouselSlides[activeSlide].title}
@@ -99,7 +99,7 @@ function HeroSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5">
                 <p className="text-xs uppercase tracking-[0.16em] text-fuchsia-200">Live Showcase</p>
-                <h2 className="mt-1 text-2xl font-semibold text-white">
+                <h2 className="mt-1 text-2xl font-semibold text-gray-900 dark:text-white">
                   {carouselSlides[activeSlide].title}
                 </h2>
                 <p className="mt-1 text-sm text-slate-200">
@@ -126,13 +126,13 @@ function HeroSection() {
           {steps.map((step, index) => (
             <div
               key={step.title}
-              className="rounded-2xl border border-white/20 bg-white/10 p-4 shadow-soft backdrop-blur-md"
+              className="rounded-2xl border border-black/20 dark:border-white/20 bg-black/10 dark:bg-white/10 p-4 shadow-soft backdrop-blur-md"
             >
-              <div className="rounded-xl border border-white/20 bg-slate-900/30 p-5">
+              <div className="rounded-xl border border-black/20 dark:border-white/20 bg-slate-900/30 p-5">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-fuchsia-400/25 text-sm font-bold text-fuchsia-100">
                   {index + 1}
                 </span>
-                <h3 className="mt-3 text-lg font-semibold text-white">{step.title}</h3>
+                <h3 className="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{step.title}</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-200">{step.description}</p>
               </div>
             </div>

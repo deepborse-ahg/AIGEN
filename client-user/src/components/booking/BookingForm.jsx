@@ -4,18 +4,18 @@ function BookingForm({ formData, onChange, onSubmit, technician, isSubmitting })
       <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
          <div className="w-48 h-48 rounded-full bg-brand-cyan blur-3xl"></div>
       </div>
-      <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-8 z-10">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between border-b border-white/5 pb-8">
+      <div className="relative glass-card border-black/5 dark:border-white/[0.05] bg-surface/40 p-6 sm:p-8 z-10">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between border-b border-black/5 dark:border-white/5 pb-8">
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-brand-cyan">Booking Request</p>
-            <h1 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl tracking-tight">Reserve {technician.name}</h1>
+            <h1 className="mt-3 font-display text-4xl font-bold text-gray-900 dark:text-white sm:text-5xl tracking-tight">Reserve {technician.name}</h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-muted">
               Share your contact and service details. Next we connect this with live availability,
               pricing negotiation, and realtime chat.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] px-6 py-5 min-w-[160px]">
+          <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] px-6 py-5 min-w-[160px]">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Estimated Range</p>
             <p className="mt-2 text-2xl font-display font-bold text-brand-cyan">{technician.priceRange}</p>
           </div>

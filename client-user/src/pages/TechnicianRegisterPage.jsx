@@ -70,10 +70,10 @@ function TechnicianRegisterPage() {
           <div className="absolute top-0 right-0 p-8 opacity-[0.03] transition-opacity duration-500 group-hover:opacity-10 pointer-events-none">
              <div className="w-64 h-64 rounded-full bg-brand-indigo blur-3xl"></div>
           </div>
-          <div className="relative glass-card border-white/[0.05] bg-surface/40 p-6 sm:p-10 z-10">
-            <header className="mb-10 text-center border-b border-white/5 pb-8">
+          <div className="relative glass-card border-black/5 dark:border-white/[0.05] bg-surface/40 p-6 sm:p-10 z-10">
+            <header className="mb-10 text-center border-b border-black/5 dark:border-white/5 pb-8">
               <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-brand-indigo">Join the Fleet</p>
-              <h1 className="mt-4 font-display text-4xl font-bold text-white sm:text-5xl tracking-tight">Technician Registration</h1>
+              <h1 className="mt-4 font-display text-4xl font-bold text-gray-900 dark:text-white sm:text-5xl tracking-tight">Technician Registration</h1>
               <p className="mt-4 text-base leading-relaxed text-text-muted max-w-2xl mx-auto">
                 Join our network of elite service professionals. Complete your profile to begin the verification process.
               </p>
@@ -131,7 +131,7 @@ function TechnicianRegisterPage() {
               </div>
 
               {/* Verification Info */}
-              <div className="space-y-5 pt-4 border-t border-white/5">
+              <div className="space-y-5 pt-4 border-t border-black/5 dark:border-white/5">
                 <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-subtle">Identity & Verification</h3>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div className="space-y-2">
@@ -157,9 +157,9 @@ function TechnicianRegisterPage() {
                 </div>
               ) : null}
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-white/5">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-black/5 dark:border-white/5">
                 <p className="text-sm text-text-muted text-center sm:text-left order-2 sm:order-1">
-                  Already a technician? <Link to="/login" className="font-semibold text-brand-indigo hover:text-white transition-colors">Login here</Link>
+                  Already a technician? <Link to="/login" className="font-semibold text-brand-indigo hover:text-gray-900 dark:text-white transition-colors">Login here</Link>
                 </p>
                 <button
                   type="submit"
