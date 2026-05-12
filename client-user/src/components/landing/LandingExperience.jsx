@@ -114,15 +114,15 @@ export default function LandingExperience() {
   return (
     <div className="relative mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-[2.5rem] border border-black/10 dark:border-white/10 bg-panel/50 px-6 pb-24 pt-32 sm:px-12 backdrop-blur-2xl text-center">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.15),transparent_50%)]" />
+      <section className="relative rounded-[2.5rem] border border-black/10 dark:border-white/10 bg-panel/50 px-6 pb-24 pt-32 sm:px-12 backdrop-blur-2xl text-center">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.15),transparent_50%)] overflow-hidden rounded-[2.5rem]" />
         
         <Reveal>
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-indigo/30 bg-brand-indigo/10 px-4 py-2 text-xs font-semibold tracking-wide text-brand-indigo shadow-[0_0_20px_rgba(99,102,241,0.2)]">
             <Sparkles className="h-4 w-4" /> The future of service management
           </div>
           
-          <h1 className="mt-8 mx-auto max-w-5xl font-display text-5xl font-extrabold tracking-tighter text-gray-900 dark:text-white sm:text-7xl lg:text-8xl leading-[1.1]">
+          <h1 className="mt-8 mx-auto max-w-5xl font-display text-5xl font-extrabold tracking-tighter text-gray-900 dark:text-white sm:text-7xl lg:text-8xl leading-tight pb-2">
             Find the perfect <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-brand-indigo to-brand-purple animate-gradient-shift">technician instantly.</span>
           </h1>

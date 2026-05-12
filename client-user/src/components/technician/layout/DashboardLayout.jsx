@@ -35,7 +35,7 @@ function DashboardLayout({ title, subtitle, children }) {
 
   return (
     <RealtimeContext.Provider value={realtimeValue}>
-      <div className="min-h-screen bg-base px-4 py-4 text-text-main sm:px-6 lg:px-8 overflow-hidden relative selection:bg-brand-indigo/30 selection:text-gray-900 dark:text-white transition-colors duration-500">
+      <div className="min-h-screen bg-base px-4 py-4 text-text-main sm:px-6 lg:px-8 relative selection:bg-brand-indigo/30 selection:text-white transition-colors duration-500">
         <CustomCursor />
         
         {/* Background Effects */}
