@@ -141,15 +141,12 @@ export default function LandingExperience() {
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-cyan via-brand-indigo to-brand-purple opacity-20 blur-2xl" />
             <div className="relative rounded-2xl border border-black/10 dark:border-white/10 bg-base/80 p-2 shadow-2xl backdrop-blur-xl">
               <div className="h-64 sm:h-96 w-full rounded-xl border border-black/5 dark:border-white/5 bg-surface flex items-center justify-center overflow-hidden relative">
-                {/* Abstract Dashboard UI */}
-                <div className="absolute inset-0 bg-hero-grid opacity-20" />
-                <div className="flex gap-4 p-8 w-full h-full opacity-60">
-                   <div className="w-64 h-full rounded-lg border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5" />
-                   <div className="flex-1 flex flex-col gap-4">
-                      <div className="w-full h-24 rounded-lg border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5" />
-                      <div className="w-full flex-1 rounded-lg border border-brand-indigo/20 bg-brand-indigo/5" />
-                   </div>
-                </div>
+                {/* Dashboard Image */}
+                <img 
+                  src="/images/dashboard_mockup.png" 
+                  alt="GEN-SERV Dashboard Mockup" 
+                  className="w-full h-full object-cover rounded-xl"
+                />
               </div>
             </div>
           </div>
