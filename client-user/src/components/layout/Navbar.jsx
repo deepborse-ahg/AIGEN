@@ -16,22 +16,22 @@ function Navbar() {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-white/10 bg-panel/40 px-5 py-3 shadow-soft backdrop-blur-xl"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-black/5 dark:border-white/10 bg-panel/60 px-5 py-3 shadow-soft backdrop-blur-xl"
       >
         <Link to="/" className="flex min-w-0 items-center gap-3 group">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-premium border border-white/10 shadow-glow transition-transform duration-300 group-hover:scale-105">
-            <span className="font-display text-lg font-bold text-white">G</span>
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-premium border border-black/5 dark:border-white/10 shadow-glow transition-transform duration-300 group-hover:scale-105">
+            <span className="font-display text-lg font-bold text-text-main dark:text-white">G</span>
             <div className="absolute inset-0 rounded-xl bg-brand-indigo opacity-0 blur transition-opacity duration-300 group-hover:opacity-20" />
           </div>
           <div className="min-w-0">
-            <p className="truncate font-display text-lg font-bold tracking-tight text-text-main group-hover:text-white transition-colors">GEN-SERV</p>
+            <p className="truncate font-display text-lg font-bold tracking-tight text-text-main group-hover:text-brand-indigo dark:group-hover:text-white transition-colors">GEN-SERV</p>
             <p className="truncate text-[10px] font-medium uppercase tracking-widest text-text-subtle">Operating System</p>
           </div>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navItems.map((item) => (
-            <a key={item.label} href={item.href} className="text-sm font-medium text-text-muted transition-colors hover:text-white relative group">
+            <a key={item.label} href={item.href} className="text-sm font-medium text-text-muted transition-colors hover:text-text-main dark:hover:text-white relative group">
               {item.label}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-cyan transition-all duration-300 group-hover:w-full" />
             </a>
@@ -70,7 +70,7 @@ function Navbar() {
               </Link>
               <Link
                 to="/ai"
-                className="relative overflow-hidden rounded-xl bg-white px-5 py-2 text-sm font-semibold text-base transition-transform hover:scale-105"
+                className="relative overflow-hidden rounded-xl bg-brand-indigo dark:bg-white px-5 py-2 text-sm font-semibold text-white dark:text-base transition-transform hover:scale-105"
               >
                 Start Free
                 <div className="absolute inset-0 bg-gradient-to-r from-brand-indigo/20 to-brand-cyan/20 opacity-0 transition-opacity hover:opacity-100" />
