@@ -117,26 +117,65 @@ function AISuggestionsPage() {
                   </div>
 
                   <div className="mt-8 grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-                    <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-6">
-                      <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Problem analyzed</p>
-                      <p className="mt-3 text-base leading-relaxed text-gray-900 dark:text-white">{result.problemText}</p>
+                    <div className="space-y-6">
+                      <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-6 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 p-4 opacity-10">
+                           {result.provider === "gemini" ? (
+                             <span className="text-4xl">✨</span>
+                           ) : (
+                             <span className="text-4xl">🔍</span>
+                           )}
+                        </div>
+                        <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle flex items-center gap-2">
+                          AI Summary
+                          {result.confidence === "high" && <span className="px-2 py-0.5 rounded-full bg-brand-cyan/20 text-brand-cyan text-[8px]">High Confidence</span>}
+                        </p>
+                        <p className="mt-3 text-base font-semibold leading-relaxed text-gray-900 dark:text-white">{result.problemSummary}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-text-muted italic">&quot;{result.problemText}&quot;</p>
+                      </div>
+
+                      {result.keywords && result.keywords.length > 0 && (
+                        <div className="rounded-2xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-6">
+                          <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle mb-3">Detected Keywords</p>
+                          <div className="flex flex-wrap gap-2">
+                            {result.keywords.map((kw, i) => (
+                              <span key={i} className="px-3 py-1 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-xs text-text-main">
+                                {kw}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-1">
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
                       <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Detected category</p>
                         <p className="mt-2 text-xl font-bold tracking-tight text-brand-cyan">{result.category}</p>
                       </div>
+                      
+                      {result.urgency && (
+                        <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
+                          <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Assessed Urgency</p>
+                          <p className={`mt-2 text-xl font-bold tracking-tight ${result.urgency.toLowerCase() === 'high' || result.urgency.toLowerCase() === 'emergency' ? 'text-status-error' : 'text-status-warning'}`}>
+                            {result.urgency}
+                          </p>
+                        </div>
+                      )}
+
                       <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
                         <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Estimated range</p>
                         <p className="mt-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">{result.priceRange}</p>
                       </div>
-                      <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
-                        <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Recommended pros</p>
-                        <p className="mt-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-                          {result.technicians.length} nearby matches
-                        </p>
-                      </div>
+
+                      {result.requiredSkills && result.requiredSkills.length > 0 && (
+                        <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
+                          <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Required Skills</p>
+                          <p className="mt-2 text-sm font-medium tracking-tight text-gray-900 dark:text-white">
+                            {result.requiredSkills.join(" • ")}
+                          </p>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

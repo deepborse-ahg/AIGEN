@@ -5,6 +5,7 @@ import { sendSuccess } from "../utils/apiResponse.js";
 import { detectCategory, rankTechnicians } from "../utils/aiEngine.js";
 import { serializeTechnician } from "../utils/serializers.js";
 import { env } from "../config/env.js";
+import { analyzeProblemWithGemini } from "../utils/gemini.js";
 
 export const analyzeProblem = asyncHandler(async (request, response) => {
   const { problemText } = request.body;
@@ -12,34 +13,74 @@ export const analyzeProblem = asyncHandler(async (request, response) => {
     throw new AppError("problemText is required", 400);
   }
 
-  const { category, priceRange, confidence } = detectCategory(problemText);
-
   const baseFilter = {
     status: "approved",
     "verification.status": "approved"
   };
 
-  const technicians =
-    confidence === "low"
-      ? await Technician.find(baseFilter).lean()
-      : await Technician.find({
-          ...baseFilter,
-          $or: [{ category }, { serviceCategories: { $in: [category] } }]
-        }).lean();
+  try {
+    const aiResult = await analyzeProblemWithGemini(problemText);
+    
+    const category = aiResult.category;
+    const requiredSkills = aiResult.requiredSkills || [];
+    
+    const query = {
+      ...baseFilter,
+      $or: [
+        { category },
+        { serviceCategories: { $in: [category] } },
+        { skills: { $in: requiredSkills } }
+      ]
+    };
+    
+    const matchedTechnicians = await Technician.find(query)
+      .sort({ rating: -1, experience: -1, isAvailable: -1 })
+      .limit(10)
+      .lean();
+      
+    const pool = matchedTechnicians.length > 0 
+      ? matchedTechnicians 
+      : await Technician.find(baseFilter).sort({ rating: -1, experience: -1, isAvailable: -1 }).limit(10).lean();
+      
+    sendSuccess(response, {
+      ...aiResult,
+      confidence: "high",
+      technicians: pool.map(serializeTechnician),
+      provider: "gemini"
+    });
+    
+  } catch (error) {
+    console.warn("[Gemini Fallback Triggered]:", error.message);
+    
+    const { category, priceRange, confidence } = detectCategory(problemText);
 
-  const fallbackPool =
-    confidence === "low" && technicians.length === 0
-      ? await Technician.find(baseFilter).lean()
-      : technicians;
+    const technicians =
+      confidence === "low"
+        ? await Technician.find(baseFilter).lean()
+        : await Technician.find({
+            ...baseFilter,
+            $or: [{ category }, { serviceCategories: { $in: [category] } }]
+          }).lean();
 
-  const ranked = rankTechnicians(fallbackPool, category, problemText).map(serializeTechnician);
+    const fallbackPool =
+      confidence === "low" && technicians.length === 0
+        ? await Technician.find(baseFilter).lean()
+        : technicians;
 
-  sendSuccess(response, {
-    category,
-    priceRange,
-    confidence,
-    technicians: ranked
-  });
+    const ranked = rankTechnicians(fallbackPool, category, problemText).map(serializeTechnician);
+
+    sendSuccess(response, {
+      category,
+      keywords: [],
+      urgency: "Medium",
+      priceRange,
+      requiredSkills: [],
+      problemSummary: "Analyzed using basic keyword matching heuristic.",
+      confidence,
+      technicians: ranked,
+      provider: "heuristic"
+    });
+  }
 });
 
 export const aiAssistantChat = asyncHandler(async (request, response) => {

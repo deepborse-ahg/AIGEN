@@ -25,7 +25,8 @@ const envSchema = z.object({
   DEFAULT_TECHNICIAN_PHONE: z.string().optional(),
   GOOGLE_CLIENT_ID: z.string().optional(),
   OPENAI_API_KEY: z.string().optional(),
-  OPENAI_MODEL: z.string().default("gpt-4o-mini")
+  OPENAI_MODEL: z.string().default("gpt-4o-mini"),
+  GEMINI_API_KEY: z.string().optional()
 });
 
 const parsed = envSchema.safeParse(process.env);

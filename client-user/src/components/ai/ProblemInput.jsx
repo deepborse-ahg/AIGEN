@@ -42,9 +42,18 @@ function ProblemInput({ value, onChange, onSubmit, isLoading }) {
             type="button"
             onClick={onSubmit}
             disabled={isLoading}
-            className="glass-button min-w-[190px] px-7 py-4 text-sm font-semibold text-text-main shadow-glow disabled:cursor-not-allowed disabled:opacity-50"
+            className={`glass-button min-w-[190px] px-7 py-4 text-sm font-semibold text-text-main shadow-glow disabled:cursor-not-allowed ${isLoading ? "animate-pulse opacity-80" : ""}`}
           >
-            {isLoading ? "Analyzing..." : "Analyze Problem"}
+            {isLoading ? (
+              <span className="flex items-center justify-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan animate-bounce" style={{ animationDelay: "0ms" }}></span>
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan animate-bounce" style={{ animationDelay: "150ms" }}></span>
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan animate-bounce" style={{ animationDelay: "300ms" }}></span>
+                <span className="ml-2">Analyzing with AI...</span>
+              </span>
+            ) : (
+              "Analyze Problem"
+            )}
           </button>
         </div>
       </div>
