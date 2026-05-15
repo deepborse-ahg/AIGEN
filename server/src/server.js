@@ -254,4 +254,15 @@ async function bootstrap() {
   });
 }
 
+// Global error handlers for production stability
+process.on("uncaughtException", (error) => {
+  logger.fatal({ error: error.message, stack: error.stack }, "Uncaught Exception! Shutting down gracefully...");
+  process.exit(1);
+});
+
+process.on("unhandledRejection", (error) => {
+  logger.fatal({ error: error?.message || error, stack: error?.stack }, "Unhandled Rejection! Shutting down gracefully...");
+  process.exit(1);
+});
+
 bootstrap();

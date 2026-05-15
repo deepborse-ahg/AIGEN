@@ -24,11 +24,33 @@ function TechnicianCard({ technician, index }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-status-success/30 bg-status-success/10 px-4 py-2 text-right shadow-[0_0_15px_rgba(16,185,129,0.1)]">
-            <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-status-success">Match</p>
-            <p className="mt-1 text-sm font-bold text-status-success">{technician.matchScore}</p>
+          <div className="flex gap-2">
+            {technician.aiConfidence && (
+              <div className={`rounded-xl border px-3 py-2 text-right ${technician.aiConfidence === 'High' ? 'border-brand-cyan/30 bg-brand-cyan/10 shadow-[0_0_15px_rgba(6,182,212,0.1)]' : 'border-status-warning/30 bg-status-warning/10'}`}>
+                <p className={`text-[10px] uppercase tracking-[0.2em] font-medium ${technician.aiConfidence === 'High' ? 'text-brand-cyan' : 'text-status-warning'}`}>AI Confidence</p>
+                <p className={`mt-1 text-sm font-bold ${technician.aiConfidence === 'High' ? 'text-brand-cyan' : 'text-status-warning'}`}>{technician.aiConfidence}</p>
+              </div>
+            )}
+            <div className="rounded-xl border border-status-success/30 bg-status-success/10 px-4 py-2 text-right shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+              <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-status-success">Match</p>
+              <p className="mt-1 text-sm font-bold text-status-success">{technician.matchScore}%</p>
+            </div>
           </div>
         </div>
+
+        {technician.matchedSkills && technician.matchedSkills.length > 0 && (
+          <div className="mt-5">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle mb-2">Relevant Skills for Your Issue</p>
+            <div className="flex flex-wrap gap-2">
+              {technician.matchedSkills.map((skill, i) => (
+                <span key={i} className="inline-flex items-center rounded-full bg-status-success/10 px-2.5 py-1 text-xs font-medium text-status-success ring-1 ring-inset ring-status-success/20">
+                  <svg className="mr-1.5 h-2 w-2 text-status-success" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" /></svg>
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
@@ -37,11 +59,11 @@ function TechnicianCard({ technician, index }) {
           </div>
           <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Experience</p>
-            <p className="mt-2 text-lg font-bold text-gray-900 dark:text-white tracking-tight">{technician.experience}</p>
+            <p className="mt-2 text-lg font-bold text-gray-900 dark:text-white tracking-tight">{technician.experience} yrs</p>
           </div>
           <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Distance</p>
-            <p className="mt-2 text-lg font-bold text-gray-900 dark:text-white tracking-tight">{technician.distance}</p>
+            <p className="mt-2 text-lg font-bold text-gray-900 dark:text-white tracking-tight">{technician.distance} km</p>
           </div>
           <div className="rounded-xl border border-black/5 dark:border-white/5 bg-white/[0.02] p-4">
             <p className="text-[10px] uppercase tracking-[0.2em] font-medium text-text-subtle">Price Range</p>
@@ -55,7 +77,7 @@ function TechnicianCard({ technician, index }) {
           <Link
             to={`/technician/${technician.id}`}
             state={{ problemText: location.state?.problemText, technician }}
-            className="glass-button px-6 py-3 text-sm font-semibold text-text-main hover:bg-black/10 dark:bg-white/10"
+            className="glass-button whitespace-nowrap px-6 py-3 text-sm font-semibold text-text-main hover:bg-black/10 dark:bg-white/10"
           >
             View Profile
           </Link>

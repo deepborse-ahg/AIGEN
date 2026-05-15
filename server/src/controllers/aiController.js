@@ -28,24 +28,61 @@ export const analyzeProblem = asyncHandler(async (request, response) => {
       ...baseFilter,
       $or: [
         { category },
-        { serviceCategories: { $in: [category] } },
-        { skills: { $in: requiredSkills } }
+        { serviceCategories: { $in: [category] } }
       ]
     };
     
-    const matchedTechnicians = await Technician.find(query)
-      .sort({ rating: -1, experience: -1, isAvailable: -1 })
-      .limit(10)
-      .lean();
+    const candidateTechnicians = await Technician.find(query).lean();
+    
+    const rankedTechnicians = candidateTechnicians.map(tech => {
+      const techSkills = (tech.skills || []).map(s => s.toLowerCase());
+      const reqSkills = requiredSkills.map(s => s.toLowerCase());
       
-    const pool = matchedTechnicians.length > 0 
-      ? matchedTechnicians 
-      : await Technician.find(baseFilter).sort({ rating: -1, experience: -1, isAvailable: -1 }).limit(10).lean();
+      const matchedSkills = techSkills.filter(s => reqSkills.some(req => req.includes(s) || s.includes(req)));
+      
+      // Calculate a comprehensive match score out of 100
+      let score = 0;
+      
+      // Skill match is heavily weighted (up to 50 points)
+      if (reqSkills.length > 0) {
+         score += Math.min(50, (matchedSkills.length / reqSkills.length) * 50);
+      } else {
+         score += 20; // Base score if no specific skills required
+      }
+      
+      // Rating weight (up to 25 points)
+      score += (tech.rating / 5) * 25;
+      
+      // Experience weight (up to 15 points, maxing out at 10 years)
+      score += Math.min(15, (tech.experience / 10) * 15);
+      
+      // Availability bonus (10 points)
+      if (tech.isAvailable) {
+        score += 10;
+      }
+      
+      return {
+        ...serializeTechnician(tech),
+        matchedSkills: tech.skills?.filter(s => matchedSkills.includes(s.toLowerCase())) || [],
+        matchScore: Math.round(score),
+        aiConfidence: matchedSkills.length > 0 ? "High" : "Medium"
+      };
+    }).sort((a, b) => b.matchScore - a.matchScore).slice(0, 10);
+      
+    // Fallback if no specific category matched
+    const finalPool = rankedTechnicians.length > 0 
+      ? rankedTechnicians 
+      : (await Technician.find(baseFilter).sort({ rating: -1, experience: -1, isAvailable: -1 }).limit(10).lean()).map(t => ({
+          ...serializeTechnician(t),
+          matchedSkills: [],
+          matchScore: Math.round((t.rating / 5) * 50 + (t.isAvailable ? 20 : 0)),
+          aiConfidence: "Low"
+      }));
       
     sendSuccess(response, {
       ...aiResult,
       confidence: "high",
-      technicians: pool.map(serializeTechnician),
+      technicians: finalPool,
       provider: "gemini"
     });
     
